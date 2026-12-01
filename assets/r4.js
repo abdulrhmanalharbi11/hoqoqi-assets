@@ -1,4 +1,3 @@
-(function(){
   window.HQ_FAQ_EXTRA={'تحصيل حقك':[{q:'جربت محامي قبل وما صار شي، وش الفرق؟',a:'نبدأ من الموضع اللي تعطل فيه طلبك، وكل طلب نرفعه مسبب ومعه قرائنه، ويوصلك على الواتساب كل ما يصدر فيه.'}]};
   var R4S='fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"';
   var R4L={study:'/products/%D8%AF%D8%B1%D8%A7%D8%B3%D8%A9-%D8%A3%D9%88%D8%B1%D8%A7%D9%82%D9%83',consult:'/products/%D9%88%D9%8A%D9%86-%D9%88%D8%A7%D9%82%D9%81-%D9%85%D9%88%D8%B6%D9%88%D8%B9%D9%83-%D8%AF%D8%B1%D8%A7%D8%B3%D8%A9-%D8%A3%D9%88%D8%B1%D8%A7%D9%82%D9%83-1',memo:'/products/%D9%85%D8%B0%D9%83%D8%B1%D8%A9-%D9%81%D9%8A-%D9%82%D8%B6%D9%8A%D8%AA%D9%83'};
@@ -118,4 +117,10 @@
   function hqR4(){
     [r4Home,r4Cat,r4Product].forEach(function(f){try{f();}catch(e){}});
   }
-window.hqR4=hqR4;hqR4();setTimeout(hqR4,800);setTimeout(hqR4,2000);})();
+
+  function hqFaqExtra(){
+    var x=window.HQ_FAQ_EXTRA,box=document.querySelector('.hq-faq'),h=document.querySelector('main h1');
+    if(!x||!box||!h||box.dataset.hqExtra)return;box.dataset.hqExtra='1';
+    Object.keys(x).forEach(function(k){if(h.textContent.indexOf(k)<0)return;
+      x[k].forEach(function(it){var d=document.createElement('details');d.innerHTML='<summary></summary><p></p>';d.firstChild.textContent=it.q;d.lastChild.textContent=it.a;box.appendChild(d);});});
+  }
