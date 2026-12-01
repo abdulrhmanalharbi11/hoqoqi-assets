@@ -1,0 +1,9 @@
+window.hqCat=async function(i){var W=ms=>new Promise(r=>setTimeout(r,ms));var Q=(e,s)=>[...e.querySelectorAll(s)];var C=(await fetch('https://cdn.jsdelivr.net/gh/abdulrhmanalharbi11/hoqoqi-assets@e5b780f/data/cats.json').then(r=>r.json()))[i];
+function setv(el,v){var p=Object.getPrototypeOf(el);Object.getOwnPropertyDescriptor(p,'value').set.call(el,v);el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));}
+var ins=Q(document,'main input,main textarea');setv(ins[0],C.name);setv(ins[2],C.name);setv(ins[3],C.desc.slice(0,127));setv(ins[5],C.slug);
+var b=Q(document,'main button').find(x=>x.innerText.trim()=='اختيار');b.click();for(var k=0;k<20&&!document.querySelector('[role=dialog] tbody tr');k++)await W(300);var d=document.querySelector('[role=dialog]');
+var keys=C.titles.map(t=>t.slice(0,22));var got=0;
+for(var p=0;p<20;p++){Q(d,'tbody tr').forEach(r=>{var t=(r.querySelector('img')?.alt||r.innerText).trim();var cb=r.querySelector('input[type=checkbox]');if(keys.some(k=>t.startsWith(k))&&cb&&!cb.checked){cb.click();got++;}});var nx=Q(d,'button').find(x=>x.getAttribute('aria-label')=='Go to next page');if(!nx||nx.disabled)break;nx.click();await W(900);}
+Q(d,'button').find(x=>x.innerText.trim()=='إضافة').click();await W(1500);
+Q(document,'main button').find(x=>x.innerText.trim()=='حفظ').click();await W(3500);
+return C.name+' selected='+got+'/'+keys.length+' | '+Q(document,'[role=alert]').map(e=>e.innerText.trim()).filter(t=>t.length<60).pop();};'ok'
