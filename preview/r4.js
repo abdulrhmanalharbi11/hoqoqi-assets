@@ -90,9 +90,9 @@
     }
     var rk=r4Key(t,Object.keys(R4RATIO));
     if(rk&&!document.querySelector('.hq-r4-ratio')){
-      var pr=null,all=document.querySelectorAll('main *');
-      for(var i=0;i<all.length;i++){var e=all[i];if(!e.children.length&&/\d[\d,]*\.\d\d/.test(e.textContent)&&!e.closest('[data-product-card]')&&!e.closest('[data-sticky-cta-add-to-cart]')){pr=e;break;}}
-      if(pr){var row=pr.parentElement;row.parentNode.insertBefore(r4El('p','hq-r4-ratio',R4RATIO[rk]),row.nextSibling);}
+      var pr=null,tw=document.createTreeWalker(document.querySelector('main')||document.body,NodeFilter.SHOW_TEXT),nd;
+      while(nd=tw.nextNode()){var pe=nd.parentElement;if(!pe||pe.closest('script,style,[data-product-card],[data-sticky-cta-add-to-cart],form'))continue;if(/\d[\d,]*\.\d\d/.test(nd.data)&&pe.offsetParent!==null){pr=pe;break;}}
+      if(pr){var row=getComputedStyle(pr).display==='inline'?pr.parentElement:pr;row.parentNode.insertBefore(r4El('p','hq-r4-ratio',R4RATIO[rk]),row.nextSibling);}
     }
     var ik=r4Key(t,Object.keys(R4INSIDE));
     if(ik&&!document.querySelector('.hq-r4-inside')){
