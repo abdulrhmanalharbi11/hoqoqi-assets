@@ -1,0 +1,14 @@
+window.hqU=async function(i,C){var W=ms=>new Promise(r=>setTimeout(r,ms));var Q=s=>[...document.querySelectorAll(s)];
+if(!window.HQU||window.HQUC!==C){window.HQU=await fetch('https://cdn.jsdelivr.net/gh/abdulrhmanalharbi11/hoqoqi-assets@'+C+'/data/upd.json').then(r=>r.json());window.HQUC=C;}var D=HQU[i];if(!D||!D.id)return i+' no id';
+if(!location.pathname.endsWith(D.id))return i+' NAV '+D.id;
+for(var k=0;k<25&&!document.querySelector('.slate-editor');k++)await W(400);await W(800);
+function setv(el,v){var p=Object.getPrototypeOf(el);Object.getOwnPropertyDescriptor(p,'value').set.call(el,v);el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));}
+function cut(s,n){if(s.length<=n)return s;var t=s.slice(0,n);var k=Math.max(t.lastIndexOf('.'),t.lastIndexOf('؟'));return k>60?t.slice(0,k+1):t.slice(0,t.lastIndexOf(' '))+'.';}
+var ins=Q('input,textarea');setv(ins.find(x=>x.placeholder=='اسم المقال (العربية)'),D.title);setv(ins.find(x=>x.placeholder=='وصف مختصر للمعاينة'),cut(D.meta,155));setv(ins.find(x=>x.placeholder=='عنوان المقال'),D.title.slice(0,70));setv(ins.find(x=>x.placeholder=='الوصف'),cut(D.meta,125));
+var sl=Q('input[type=text]').find(x=>x.value==='post'||/^post-/.test(x.value)||x.dataset.hqSlug);if(sl){setv(sl,D.slug);}
+var st=document.querySelector('input[name=status]');if(st&&!st.checked&&!D.flag)st.click();
+var ed=document.querySelector('.slate-editor');ed.focus();await W(200);var r=document.createRange();r.selectNodeContents(ed);var s=getSelection();s.removeAllRanges();s.addRange(r);document.dispatchEvent(new Event('selectionchange'));await W(500);
+var dt=new DataTransfer();dt.setData('text/html',D.html);dt.setData('text/plain',D.html.replace(/<[^>]+>/g,''));ed.dispatchEvent(new InputEvent('beforeinput',{inputType:'insertFromPaste',dataTransfer:dt,bubbles:true,cancelable:true}));await W(1500);
+var txt=ed.innerText;var n=ed.querySelectorAll('h2').length;var cta=(txt.match(/اضغط هنا/g)||[]).length;var dup=(txt.split(D.title.slice(0,0)).length);var start=txt.trim().slice(0,30);
+Q('button').find(x=>x.innerText.trim()=='حفظ').click();await W(3500);var al=Q('[role=alert]').map(e=>e.innerText.trim()).filter(t=>t&&t.length<80).pop()||'';
+return i+' | len='+txt.length+' h2='+n+' cta='+cta+' slug='+(sl?sl.value:'none')+' | '+al+' | start:'+start;};'ok'
