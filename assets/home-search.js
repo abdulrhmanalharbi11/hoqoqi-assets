@@ -1,4 +1,9 @@
 (function(){
+function hqN(s){return (s||'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[\u064B-\u0652ـ]/g,'').replace(/[^\u0621-\u064Aa-z0-9 ]/gi,' ').toLowerCase().trim();}
+var HQSYN=[['سدد','دين','مدين','فلوس','مبلغ','تحصيل','شيك'],['يسدد','مدين','دين','تحصيل'],['هرب','متهرب','مدين'],['فلوس','دين','مبلغ','تحصيل'],['سفر','منع'],['سافر','سفر','منع'],['مات','ورث','تركه'],['توفي','ورث','تركه'],['شرد','متهرب','مدين'],['نصب','احتيال','دعوى'],['خدمات','ايقاف'],['ورث','تركه','ورثه'],['حكم','اعتراض','تنفيذ'],['قضيه','دعوى'],['جلسه','مذكره'],['ايجار','مستاجر'],['شركه','شريك'],['راتب','حجز']];
+function hqTok(q){q=hqN(q);var w=q.split(/\s+/).filter(Boolean),out=[];w.forEach(function(x){x=x.replace(/^(وال|بال|فال|كال|لل|ال|و|ف|ب|ما)(?=..)/,'');out.push(x);});var j=q.replace(/\s+/g,'');HQSYN.forEach(function(s){if(j.indexOf(s[0])>-1)out=out.concat(s.slice(1));});return out.filter(function(x){return x.length>1});}
+function hqGrams(s){s=' '+s.replace(/\s+/g,' ')+' ';var g={};for(var i=0;i<s.length-1;i++)g[s.substr(i,2)]=1;return g;}
+function hqScore(q,text){var t=hqN(text),toks=hqTok(q),sc=0;toks.forEach(function(k){if(t.indexOf(k)>-1)sc+=2+k.length/4;else{var a=hqGrams(k),b=hqGrams(t),n=0,m=0;for(var x in a){m++;if(b[x])n++;}if(k.length>3&&m&&n/m>=.8)sc+=n/m;}});return sc;}
 if(!/^\/?$/.test(location.pathname)||document.getElementById('hq-hs'))return;
 var P='/products/';
 var S={
@@ -23,8 +28,7 @@ var K=[
 [['اعتراض','استئناف','حكم ضدي','حكم علي','نقض'],['etirad','mudhakra']],
 [['مذكره','جلسه','رد','جوابي','موعد'],['mudhakra','kamila']],
 [['دعوى','قضيه','اشتكي','شكوى','محكمه','عقد','ايجار','مستاجر','شريك','شركه','كفيل','عمال','راتب','نصب','احتيال'],['dawa','kamila','dirasa']]];
-function n(s){return (s||'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ً-ْ]/g,'').trim();}
-function match(v){v=n(v);if(v.length<2)return [];var sc={};K.forEach(function(r){r[0].forEach(function(k){k=n(k);if(v.indexOf(k)>-1||(v.length>=3&&k.indexOf(v)===0)){r[1].forEach(function(id,i){sc[id]=(sc[id]||0)+(3-i)+k.length/10;});}});});return Object.keys(sc).sort(function(a,b){return sc[b]-sc[a]}).slice(0,3);}
+function match(v){var sc={};K.forEach(function(r){var s=hqScore(v,r[0].join(' '));if(s>0)r[1].forEach(function(id,i){sc[id]=(sc[id]||0)+s*(1-i*.2);});});Object.keys(S).forEach(function(id){var s=hqScore(v,S[id][0]+' '+S[id][2]);if(s>0)sc[id]=(sc[id]||0)+s;});return Object.keys(sc).sort(function(a,b){return sc[b]-sc[a]}).slice(0,3);}
 function card(id){var s=S[id];return '<a class="hq-hs-r" href="'+P+encodeURI(s[1])+'"><b>'+s[0]+'</b><small>'+s[2]+'</small><span>اعرف التفاصيل ←</span></a>';}
 function mount(){
 var main=document.querySelector('main');if(!main||!main.children.length)return false;
