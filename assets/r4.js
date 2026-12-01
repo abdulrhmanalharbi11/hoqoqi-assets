@@ -28,7 +28,7 @@
         var c3=r4El('a','hq-door hq-door-c hq-r4-door3','<span class="hq-door-ic" aria-hidden="true"><svg viewBox="0 0 24 24" '+R4S+'><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/><path d="M12 13v3l2 1.5" stroke-width="2"/></svg></span><span class="hq-door-tx"><span class="hq-door-chip"></span><b>جلستك قريبة؟</b><small>مذكرة في قضيتك</small></span>'+go);
         c3.href=memo;d.appendChild(c3);
       }
-      sit.appendChild(r4El('p','hq-r4-calm','العجز عن السداد مو جريمة. اللي يفرق هو وش تسوي في أول أيامك'));
+      sit.appendChild(r4El('p','hq-r4-calm','<svg class="hq-r4-cuffs" viewBox="0 0 64 40" aria-hidden="true"><defs><linearGradient id="hqm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2F2F2"/><stop offset=".45" stop-color="#9DA3A8"/><stop offset=".7" stop-color="#5E656B"/><stop offset="1" stop-color="#C9CDD1"/></linearGradient></defs><circle cx="15" cy="22" r="11" fill="none" stroke="url(#hqm)" stroke-width="5"/><circle cx="49" cy="22" r="11" fill="none" stroke="url(#hqm)" stroke-width="5"/><rect x="10" y="7" width="10" height="6" rx="2" fill="url(#hqm)"/><rect x="44" y="7" width="10" height="6" rx="2" fill="url(#hqm)"/><g fill="none" stroke="url(#hqm)" stroke-width="2.6"><ellipse cx="26" cy="11" rx="3.6" ry="2.4"/><ellipse cx="32" cy="11" rx="3.6" ry="2.4"/><ellipse cx="38" cy="11" rx="3.6" ry="2.4"/></g></svg><span>العجز عن السداد مو جريمة، بس فيه إجراءات لو ما سويتها تعرضك للعقوبات</span>'));
     }
     if(!document.querySelector('.hq-r4-small')&&picks[0][1]&&picks[2][1]){
       var sm=r4El('section','hq-r4-small','<span class="hq-r4-chip">للي يبي يبدأ بمبلغ بسيط</span><h2 class="hq-r4-h">ابدأ بخطوة صغيرة</h2><div class="hq-r4-small-grid"></div>');
@@ -39,11 +39,14 @@
       var sit2=document.querySelector('.hq-r4-sit');sit2.parentNode.insertBefore(sm,sit2.nextSibling);
     }
     [].forEach.call(document.querySelectorAll('main > .section-products'),function(s){s.classList.add('hq-r4-off');});
+    [].forEach.call(document.querySelectorAll('.hq-doors .hq-door-go'),function(g){if(g.classList.contains('hq-r4-go'))return;g.classList.add('hq-r4-go');g.innerHTML='<span>اضغط هنا</span><svg viewBox="0 0 40 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M38 8H3M9 2 3 8l6 6"/></svg>';});
+    var cta=document.querySelector('.section-call-to-action');
+    if(cta&&!cta.querySelector('.hq-r4-msg')){var h=cta.querySelector('h2,h3');if(h){var m=r4El('div','hq-r4-msg','<span class="hq-r4-chip">نظام التنفيذ الجديد</span><p class="hq-r4-msg-h">الدائرة ما ترد حقك.. ترد طلبك</p><p class="hq-r4-msg-s">والطلب يُقبل بتكييفه النظامي وقرائنه ومرفقاته</p>');h.parentNode.insertBefore(m,h);}}
   }
   /* صفحات البابين: شريط توجيه وترتيب */
   var R4CAT={
     '1800939':[['جاك تبليغ وما تدري وش يلزمك','دليل المنفذ ضده','دليل المنفذ ضده 49'],['عليك منع سفر أو إيقاف خدمات من مدة','رفع منع السفر','رفع منع السفر'],['صدر عليك حكم أو جلستك قريبة','اعتراض على الحكم','الاعتراض على الحكم'],[null,'مذكرة في قضيتك','مذكرة في قضيتك']],
-    '1800938':[['تبي تعرف خطوتك الجاية في طلب التنفيذ','حزمة طالب التنفيذ','حزمة طالب التنفيذ 399'],['طلبك واقف أو انرفض وتبي أحد يقرأ أوراقك','دراسة أوراقك','دراسة أوراقك 990'],['تبي أحد يتولى التنفيذ عنك','تحصيل حقك','تحصيل حقك من حكم أو سند'],['ورثكم واقف','قسمة التركة','قسمة التركة']]
+    '1800938':[['تبي تعرف خطوتك الجاية في طلب التنفيذ','حزمة طالب التنفيذ','حزمة طالب التنفيذ 399'],['انرفض طلبك أو تأخر وتبي أحد يقرأ أوراقك','دراسة أوراقك','دراسة أوراقك 990'],['تبي أحد يتولى التنفيذ عنك','تحصيل حقك','تحصيل حقك من حكم أو سند'],['ورثكم واقف','قسمة التركة','قسمة التركة']]
   };
   function r4Cat(){
     var m=location.pathname.match(/^\/categories\/(1800938|1800939)/);if(!m)return;
