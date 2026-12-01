@@ -1,0 +1,19 @@
+#hq-bl{margin:4px 0 18px}
+.hq-bl-h{font-family:"HQ AN",inherit;font-weight:700;font-size:20px;color:#5A3A28;margin:0 2px 10px}
+.hq-bl-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.hq-bl-c{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px 14px 12px;border:1.5px solid #EADFD0;border-radius:18px;background:#fff;text-decoration:none!important;color:#5A3A28!important;transition:border-color .15s,box-shadow .15s,transform .15s;min-width:0}
+.hq-bl-c:hover{border-color:#C99A4E;transform:translateY(-2px);box-shadow:0 6px 16px rgba(90,58,40,.08)}
+.hq-bl-c b{font-size:15px;line-height:1.5;font-weight:700}
+.hq-bl-c small{font-size:12px;line-height:1.6;color:#8A6E58;white-space:normal}
+.hq-bl-i{width:38px;height:38px;border-radius:50%;background:rgba(201,154,78,.15);display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+.hq-bl-i svg{width:20px;height:20px;fill:none;stroke:#A8742F;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hq-bl-c.on{background:#5A3A28;border-color:#5A3A28;color:#FBF8F3!important}
+.hq-bl-c.on small{color:#F1DFC2}.hq-bl-c.on .hq-bl-i{background:rgba(241,223,194,.18)}.hq-bl-c.on .hq-bl-i svg{stroke:#F1DFC2}
+.hq-bl-s{margin-top:14px;display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #EADFD0;border-radius:999px;padding:4px 16px}
+.hq-bl-s svg{width:20px;height:20px;fill:none;stroke:#A8742F;stroke-width:2;stroke-linecap:round;flex:none}
+.hq-bl-s input{flex:1;border:0!important;outline:0!important;box-shadow:none!important;background:transparent;font-size:15px;padding:10px 0;color:#5A3A28}
+.hq-bl-empty{margin-top:12px;color:#8A6E58;font-size:14px}
+.hq-bl-more{display:block;margin:28px auto 8px;padding:13px 28px;border-radius:999px;border:1.5px solid #5A3A28;background:#fff;color:#5A3A28;font-weight:700;font-size:15px;cursor:pointer}
+.hq-bl-more:hover{background:#5A3A28;color:#fff}
+@media(max-width:900px){.hq-bl-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:0 -16px;padding:2px 16px 8px;scrollbar-width:none}.hq-bl-row::-webkit-scrollbar{display:none}.hq-bl-c{flex:0 0 46%;scroll-snap-align:start}}
+@media(max-width:480px){.hq-bl-c{flex-basis:62%}}
