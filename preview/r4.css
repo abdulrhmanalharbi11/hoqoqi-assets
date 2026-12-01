@@ -1,14 +1,14 @@
 /* r4: الرئيسية المبسطة ونصوص الجولتين 3 و4 */
 .hq-r4-off{display:none!important}
 .hq-r4-sit,.hq-r4-small{max-width:1100px;margin:28px auto 8px;padding:0 16px;text-align:center}
-.hq-r4-sit .hq-doors{margin:16px 0 0;padding:0}
+.hq-r4-sit .hq-doors{margin:16px 0 0;padding:0;text-align:start}
 .hq-r4-chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#8A5A2B;background:#F1E6D4;border-radius:40px;padding:4px 14px}
 .hq-r4-chip::before{content:"";width:7px;height:7px;border-radius:50%;background:#A8742F;box-shadow:0 0 0 4px rgba(168,116,47,.16)}
 .hq-r4-h{font-size:clamp(24px,4.2vw,32px)!important;font-weight:700;color:#2E1C11;margin:10px 0 0;line-height:1.5}
 .hq-doors.hq-r4-doors3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .hq-doors .hq-door-c::before{background:radial-gradient(closest-side,#DDEBDD,transparent)}
 .hq-doors .hq-door-c .hq-door-ic{color:#2E7D4F;background:linear-gradient(145deg,#EEF6EE,#D6E9D7)}
-.hq-r4-door3,.hq-r4-door3 *{text-align:start}
+
 .hq-r4-calm{display:inline-flex;align-items:center;gap:10px;margin:16px auto 0;font-size:16px;line-height:1.7;color:#3A2618;background:#fff;border-radius:999px;padding:10px 18px;box-shadow:0 1px 3px rgba(74,46,29,.08),0 8px 20px rgba(74,46,29,.08)}
 .hq-r4-calm::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#2E7D4F;box-shadow:0 0 0 4px rgba(46,125,79,.15)}
 .hq-r4-small-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px;text-align:start}
