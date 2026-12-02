@@ -9,16 +9,16 @@ var GUIDES='https://hqoqi.zid.store/categories/1797931';
 function slug(h){try{return decodeURIComponent((h||'').split('/products/')[1]||'').replace(/\/$/,'')}catch(e){return ''}}
 function isPaused(h){var s=slug(h);return s&&PAUSED.indexOf(s)>-1;}
 function css(){if(document.getElementById('hq-st-css'))return;var l=document.createElement('style');l.id='hq-st-css';l.textContent=`
-#hq-hero{background:#5A3A28;color:#FBF8F3;padding:44px 20px 40px;text-align:center}
+#hq-hero{background:radial-gradient(circle at 85% 0%,rgba(201,154,78,.16),transparent 55%),#F6EEE3;color:#2E1C11;padding:44px 20px 38px;text-align:center;border-bottom:1px solid #EADFD0}
 #hq-hero .in{max-width:760px;margin:0 auto}
-#hq-hero .k{display:inline-block;background:rgba(242,215,166,.16);color:#F2D7A6;border-radius:99px;padding:4px 16px;font-size:13px;margin-bottom:14px}
-#hq-hero h1{font-weight:800;font-size:clamp(28px,6.4vw,46px);line-height:1.45;margin:0 0 10px;color:#FBF8F3}
-#hq-hero p{color:#F1DFC2;font-size:16px;line-height:1.8;margin:0 0 22px}
+#hq-hero .k{display:inline-block;background:#fff;border:1px solid #EADFD0;color:#8A6E58;border-radius:99px;padding:4px 16px;font-size:13px;margin-bottom:14px}
+#hq-hero h1{font-weight:800;font-size:clamp(28px,6.4vw,46px);line-height:1.45;margin:0 0 10px;color:#5A3A28}
+#hq-hero p{color:#6E5644;font-size:16px;line-height:1.8;margin:0 0 22px}
 #hq-hero .b{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 #hq-hero .b a{flex:1 1 220px;max-width:300px;border-radius:16px;padding:14px 18px;font-weight:700;font-size:16px;text-decoration:none!important}
-#hq-hero .b a.p{background:#F2D7A6;color:#3A2416!important}
-#hq-hero .b a.s{background:transparent;color:#FBF8F3!important;border:1.5px solid rgba(242,215,166,.6)}
-#hq-hero .t{margin-top:16px;font-size:13px;color:#E8D9C8}
+#hq-hero .b a.p{background:#5A3A28;color:#FBF8F3!important}
+#hq-hero .b a.s{background:#fff;color:#5A3A28!important;border:1.5px solid #D9C4AC}
+#hq-hero .t{margin-top:16px;font-size:13px;color:#8A6E58}
 #hq-pb{padding:36px 16px;background:#FBF8F3}#hq-pb .in,#hq-bd .in{max-width:1100px;margin:0 auto}
 #hq-pb h2,#hq-bd h2{font-weight:800;font-size:26px;color:#5A3A28;margin:0 0 6px}
 #hq-pb .s{color:#8A6E58;font-size:14px;margin:0 0 18px}
@@ -30,8 +30,8 @@ function css(){if(document.getElementById('hq-st-css'))return;var l=document.cre
 #hq-pb a.c em{font-style:normal;font-size:13px;font-weight:700;color:#2E7D4F;margin-top:auto}
 #hq-pb a.c.cs{background:#FFF8EC;border-color:#E9CF9F}#hq-pb a.c.cs em{color:#A8742F}
 #hq-bd{padding:8px 16px 32px;background:#FBF8F3}
-#hq-bd a{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#2E7D4F;color:#fff!important;border-radius:20px;padding:20px 22px;text-decoration:none!important}
-#hq-bd a b{font-size:20px}#hq-bd a span{font-size:14px;opacity:.9}#hq-bd a i{font-style:normal;background:#fff;color:#2E7D4F;border-radius:12px;padding:8px 16px;font-weight:700}
+#hq-bd a{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#fff;border:1.5px solid #EADFD0;color:#2E1C11!important;border-radius:20px;padding:20px 22px;text-decoration:none!important}
+#hq-bd a b{font-size:19px;color:#5A3A28}#hq-bd a span{font-size:14px;color:#8A6E58}#hq-bd a i{font-style:normal;background:#F3E7D6;color:#5A3A28;border-radius:12px;padding:8px 16px;font-weight:700}
 .hq-up{margin:12px 0;background:#F3FAF5;border:1.5px solid #BFE0CB;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.7}
 .hq-up a{color:#2E7D4F!important;font-weight:700}
 .hq-cs{margin:12px 0;background:#FFF8EC;border:1.5px solid #E9CF9F;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.7}
@@ -41,11 +41,11 @@ function css(){if(document.getElementById('hq-st-css'))return;var l=document.cre
 @media(max-width:900px){#hq-pb .g{grid-template-columns:minmax(0,1fr)}}
 `;document.head.appendChild(l);}
 var CARDS=[
-['كيف أثبت إنه يخفي أمواله؟','وش يعتبر قرينة عند الدائرة، وكيف تقدمها في طلب التتبع والاستجواب',P+'تتبع-الأموال-والاستجواب','دليل التتبع · 59'],
-['ما أعرف المواد، وش أكتب في ناجز؟','كل طلب بمادته وصيغة جاهزة لخانة السبب',BUNDLE,'الأدلة العشرة · 399'],
-['الشركة قفلت، أو المالك فتح سجل ثاني','متى توصل لحصص الشريك وأرباحه، ومتى تطالب المدير',P+'التنفيذ-على-الشركات-والشركاء','دليل الشركات · 79'],
-['طلبي انرفض، والحين؟','تقرأ سبب الرفض، وتتظلم في مهلته',P+'رفض-الطلب-والتظلم','دليل الرفض · 49'],
-['علي إيقاف خدمات من سنين','متى ينرفع، وكيف تحمي نفسك وأنت تفصح',DEBTOR,'دليل المنفذ ضده · 49'],
+['كيف أثبت إنه يخفي أمواله؟','وش يعتبر قرينة عند الدائرة، وكيف تقدمها في طلب التتبع والاستجواب',P+'تتبع-الأموال-والاستجواب','شوف الطريقة'],
+['ما أعرف المواد، وش أكتب في ناجز؟','كل طلب بمادته وصيغة جاهزة لخانة السبب',BUNDLE,'كل طلب وصيغته'],
+['الشركة قفلت، أو المالك فتح سجل ثاني','متى توصل لحصص الشريك وأرباحه، ومتى تطالب المدير',P+'التنفيذ-على-الشركات-والشركاء','شوف الطريقة'],
+['طلبي انرفض، والحين؟','تقرأ سبب الرفض، وتتظلم في مهلته',P+'رفض-الطلب-والتظلم','وش تسوي بعد الرفض'],
+['علي إيقاف خدمات من سنين','متى ينرفع، وكيف تحمي نفسك وأنت تفصح',DEBTOR,'وش يلزمك ووش يحميك'],
 ['كيف أعرف إذا عنده سجلات تجارية أو شركات، وأطلع شهادة السجل؟','نعطيك الطريقة النظامية اللي نمشي فيها، وجربناها ونفعت',CONSULT,'نشرحها لك في استشارة','cs']];
 function home(){
  var m=document.querySelector('main');if(!m||document.getElementById('hq-hero'))return !!document.getElementById('hq-hero');
@@ -56,7 +56,7 @@ function home(){
  var pb=document.createElement('section');pb.id='hq-pb';
  pb.innerHTML='<div class="in"><h2>مشاكل نسمعها كل يوم</h2><p class="s">اختر اللي يشبه وضعك</p><div class="g">'+CARDS.map(function(c){return '<a class="c '+(c[4]||'')+'" href="'+c[2]+'"><b>'+c[0]+'</b><span>'+c[1]+'</span><em>'+c[3]+' ←</em></a>'}).join('')+'</div></div>';
  var bd=document.createElement('section');bd.id='hq-bd';
- bd.innerHTML='<div class="in"><a href="'+BUNDLE+'"><div><b>الأدلة العشرة كلها بـ 399</b><br><span>بدل 601 لو اشتريتها منفصلة. من رفع الطلب لين التظلم</span></div><i>شوف وش فيها</i></a></div>';
+ bd.innerHTML='<div class="in"><a href="'+BUNDLE+'"><div><b>موضوعك فيه أكثر من خطوة؟</b><br><span>عشرة أدلة مرتبة على خطوات طلب التنفيذ، من رفعه لين التظلم</span></div><i>شوف الخطوات</i></a></div>';
  m.insertBefore(h,m.firstChild.nextSibling);
  var hs=document.getElementById('hq-hs');
  h.after(pb); if(hs){h.after(hs);}
@@ -82,7 +82,7 @@ function product(){
   if(!m.querySelector('.hq-off')&&buy[0]){var d=document.createElement('div');d.className='hq-off';d.innerHTML='<b>هذي الخدمة غير متوفرة حالياً.</b> نجهزها وترجع قريباً. وإذا موضوعك مستعجل، <a href="'+CONSULT+'">ابدأ باستشارة ثلث ساعة</a> ونقول لك وش أقرب طريق.';(buy[0].closest('form')||buy[0].parentNode).before(d);}
   return;}
  if(GS.indexOf(s)>-1&&buy[0]&&!m.querySelector('.hq-up')){
-  var u=document.createElement('div');u.className='hq-up';u.innerHTML='تبي الأدلة العشرة كلها؟ <a href="'+BUNDLE+'">الحزمة بـ 399 بدل 601 ←</a>';(buy[0].closest('form')||buy[0].parentNode).before(u);}
+  var u=document.createElement('div');u.className='hq-up';u.innerHTML='موضوعك يحتاج أكثر من هالخطوة؟ <a href="'+BUNDLE+'">الأدلة العشرة مرتبة على خطوات الطلب ←</a>';(buy[0].closest('form')||buy[0].parentNode).before(u);}
 if(GS.indexOf(s)>-1||s.indexOf('حزمة')>-1||s.indexOf('المنفذ-ضده')>-1){var w=document.createTreeWalker(m,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){if(n.textContent.indexOf('بعد الدفع نتواصل معك على الواتساب ونبدأ')>-1)n.textContent=n.textContent.replace('بعد الدفع نتواصل معك على الواتساب ونبدأ','يوصلك الملف للتحميل مباشرة بعد الدفع');}}
  if(/تتبع-الأموال|الشركات-والشركاء|الإفصاح/.test(s)&&!m.querySelector('.hq-cs')&&buy[0]){
   var c=document.createElement('div');c.className='hq-cs';c.innerHTML='تبي تعرف إذا عنده سجلات تجارية أو شركات، وكيف تطلع شهادة السجل؟ هذا نشرحه لك في <a href="'+CONSULT+'">استشارة ثلث ساعة</a>: نعطيك الطريقة النظامية اللي نمشي فيها، وجربناها ونفعت.';(buy[0].closest('form')||buy[0].parentNode).after(c);}
