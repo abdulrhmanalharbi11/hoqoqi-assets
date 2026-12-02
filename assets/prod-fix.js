@@ -9,7 +9,7 @@ function fix(){
   if(t.indexOf('127 صفحة')>-1)n.textContent=t.replace('127 صفحة','139 صفحة');
   if(t.indexOf('21 صفحة بلغة واضحة')>-1)n.textContent=t.replace('21 صفحة','23 صفحة');
  }
- var hasFaq=[...m.querySelectorAll('h2,h3')].some(h=>/أسئلة تتكرر علينا/.test(h.textContent)&&h.parentElement&&h.parentElement.querySelectorAll('details,button,[data-state]').length>0);
+ var hasFaq=((m.innerText||'').match(/أسئلة تتكرر علينا/g)||[]).length>1;
  if(!hasFaq)[...m.querySelectorAll('span,p')].forEach(s=>{if(s.children.length==0&&/جوابها تحت في أسئلة تتكرر علينا/.test(s.textContent))s.style.display='none';});
 }
 setInterval(fix,900);
