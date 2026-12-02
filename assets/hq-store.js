@@ -1,0 +1,90 @@
+(function(){
+var PAUSED=['مذكرة-في-قضيتك','قسمة-تركة','اعتراض-على-حكم','رفع-دعوى','قضية-كاملة-لين-الحكم'];
+var P='/products/';
+var CONSULT='/products/c1618cdd-c478-4f01-a604-59693e18131c/';
+var BUNDLE=P+'حقك-عند-المدين-حزمة-طالب-التنفيذ';
+var DEBTOR=P+'عليك-طلب-تنفيذ-دليل-المنفذ-ضده';
+var GUIDES='https://hqoqi.zid.store/categories/1797931';
+function slug(h){try{return decodeURIComponent((h||'').split('/products/')[1]||'').replace(/\/$/,'')}catch(e){return ''}}
+function isPaused(h){var s=slug(h);return s&&PAUSED.indexOf(s)>-1;}
+function css(){if(document.getElementById('hq-st-css'))return;var l=document.createElement('style');l.id='hq-st-css';l.textContent=`
+#hq-hero{background:#5A3A28;color:#FBF8F3;padding:44px 20px 40px;text-align:center}
+#hq-hero .in{max-width:760px;margin:0 auto}
+#hq-hero .k{display:inline-block;background:rgba(242,215,166,.16);color:#F2D7A6;border-radius:99px;padding:4px 16px;font-size:13px;margin-bottom:14px}
+#hq-hero h1{font-weight:800;font-size:clamp(28px,6.4vw,46px);line-height:1.45;margin:0 0 10px;color:#FBF8F3}
+#hq-hero p{color:#F1DFC2;font-size:16px;line-height:1.8;margin:0 0 22px}
+#hq-hero .b{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#hq-hero .b a{flex:1 1 220px;max-width:300px;border-radius:16px;padding:14px 18px;font-weight:700;font-size:16px;text-decoration:none!important}
+#hq-hero .b a.p{background:#F2D7A6;color:#3A2416!important}
+#hq-hero .b a.s{background:transparent;color:#FBF8F3!important;border:1.5px solid rgba(242,215,166,.6)}
+#hq-hero .t{margin-top:16px;font-size:13px;color:#E8D9C8}
+#hq-pb{padding:36px 16px;background:#FBF8F3}#hq-pb .in,#hq-bd .in{max-width:1100px;margin:0 auto}
+#hq-pb h2,#hq-bd h2{font-weight:800;font-size:26px;color:#5A3A28;margin:0 0 6px}
+#hq-pb .s{color:#8A6E58;font-size:14px;margin:0 0 18px}
+#hq-pb .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#hq-pb a.c{display:flex;flex-direction:column;gap:8px;background:#fff;border:1.5px solid #EADFD0;border-radius:18px;padding:18px;text-decoration:none!important;color:#2E1C11!important;transition:border-color .15s,transform .15s}
+#hq-pb a.c:hover{border-color:#C99A4E;transform:translateY(-2px)}
+#hq-pb a.c b{font-size:18px;line-height:1.6;color:#3A2416}
+#hq-pb a.c span{font-size:13px;color:#8A6E58;line-height:1.7}
+#hq-pb a.c em{font-style:normal;font-size:13px;font-weight:700;color:#2E7D4F;margin-top:auto}
+#hq-pb a.c.cs{background:#FFF8EC;border-color:#E9CF9F}#hq-pb a.c.cs em{color:#A8742F}
+#hq-bd{padding:8px 16px 32px;background:#FBF8F3}
+#hq-bd a{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#2E7D4F;color:#fff!important;border-radius:20px;padding:20px 22px;text-decoration:none!important}
+#hq-bd a b{font-size:20px}#hq-bd a span{font-size:14px;opacity:.9}#hq-bd a i{font-style:normal;background:#fff;color:#2E7D4F;border-radius:12px;padding:8px 16px;font-weight:700}
+.hq-up{margin:12px 0;background:#F3FAF5;border:1.5px solid #BFE0CB;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.7}
+.hq-up a{color:#2E7D4F!important;font-weight:700}
+.hq-cs{margin:12px 0;background:#FFF8EC;border:1.5px solid #E9CF9F;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.7}
+.hq-cs a{color:#A8742F!important;font-weight:700}
+.hq-off{margin:14px 0;background:#FDF5F2;border:1.5px solid #E9B9AC;border-radius:14px;padding:14px;font-size:15px;line-height:1.8}
+.hq-off a{color:#5A3A28!important;font-weight:700}
+@media(max-width:900px){#hq-pb .g{grid-template-columns:minmax(0,1fr)}}
+`;document.head.appendChild(l);}
+var CARDS=[
+['كيف أثبت إنه يخفي أمواله؟','وش يعتبر قرينة عند الدائرة، وكيف تقدمها في طلب التتبع والاستجواب',P+'تتبع-الأموال-والاستجواب','دليل التتبع · 59'],
+['ما أعرف المواد، وش أكتب في ناجز؟','كل طلب بمادته وصيغة جاهزة لخانة السبب',BUNDLE,'الأدلة العشرة · 399'],
+['الشركة قفلت، أو المالك فتح سجل ثاني','متى توصل لحصص الشريك وأرباحه، ومتى تطالب المدير',P+'التنفيذ-على-الشركات-والشركاء','دليل الشركات · 79'],
+['طلبي انرفض، والحين؟','تقرأ سبب الرفض، وتتظلم في مهلته',P+'رفض-الطلب-والتظلم','دليل الرفض · 49'],
+['علي إيقاف خدمات من سنين','متى ينرفع، وكيف تحمي نفسك وأنت تفصح',DEBTOR,'دليل المنفذ ضده · 49'],
+['كيف أعرف إذا عنده سجلات تجارية أو شركات، وأطلع شهادة السجل؟','نعطيك الطريقة النظامية اللي نمشي فيها، وجربناها ونفعت',CONSULT,'نشرحها لك في استشارة','cs']];
+function home(){
+ var m=document.querySelector('main');if(!m||document.getElementById('hq-hero'))return !!document.getElementById('hq-hero');
+ var kids=[...m.children];if(kids.length<5)return false;
+ css();
+ var h=document.createElement('section');h.id='hq-hero';
+ h.innerHTML='<div class="in"><span class="k">أدلة وخدمات التنفيذ في السعودية</span><h1>حقك واقف في التنفيذ؟<br>نوريك وش تكتب في ناجز، ووش تثبت</h1><p>خطوة خطوة، بصور من ناجز وبالمادة اللي يقوم عليها كل طلب. وإذا عليك تنفيذ، نوضح لك وش يلزمك ووش يحميك.</p><div class="b"><a class="p" href="#hq-pb">لي حق عند أحد</a><a class="s" href="'+DEBTOR+'">علي طلب تنفيذ</a></div><div class="t">الملف يوصلك للتحميل أول ما تدفع</div></div>';
+ var pb=document.createElement('section');pb.id='hq-pb';
+ pb.innerHTML='<div class="in"><h2>مشاكل نسمعها كل يوم</h2><p class="s">اختر اللي يشبه وضعك</p><div class="g">'+CARDS.map(function(c){return '<a class="c '+(c[4]||'')+'" href="'+c[2]+'"><b>'+c[0]+'</b><span>'+c[1]+'</span><em>'+c[3]+' ←</em></a>'}).join('')+'</div></div>';
+ var bd=document.createElement('section');bd.id='hq-bd';
+ bd.innerHTML='<div class="in"><a href="'+BUNDLE+'"><div><b>الأدلة العشرة كلها بـ 399</b><br><span>بدل 601 لو اشتريتها منفصلة. من رفع الطلب لين التظلم</span></div><i>شوف وش فيها</i></a></div>';
+ m.insertBefore(h,m.firstChild.nextSibling);
+ var hs=document.getElementById('hq-hs');
+ h.after(pb); if(hs){h.after(hs);}
+ kids.forEach(function(c){var t=(c.querySelector('h1,h2,h3')||{}).innerText||'';
+  if(/وش وضعك|ابدأ بخطوة صغيرة|^\s*خدمات التنفيذ|الدعاوى والترافع/.test(t))c.style.display='none';
+  if(/تبي تسويها بنفسك/.test(t))c.before(bd);});
+ if(!bd.parentNode)pb.after(bd);
+ return true;}
+function nav(){
+ document.querySelectorAll('header a, nav a').forEach(function(a){var t=a.innerText.trim();
+  if(a.dataset.hq)return;a.dataset.hq=1;
+  if(/^(خدمات التنفيذ|الدعاوى والترافع|استشارة ثلث ساعة|من نحن|جميع التصنيفات)$/.test(t)){(a.closest('li')||a).style.display='none';}
+  if(t=='تسويها بنفسك'){a.childNodes.forEach(function(n){if(n.nodeType==3&&n.textContent.trim())n.textContent='الأدلة';});if(a.innerText.trim()!='الأدلة')a.innerText='الأدلة';
+   var li=a.closest('li')||a;var c=li.cloneNode(true);var ca=c.tagName=='A'?c:c.querySelector('a');ca.dataset.hq=1;ca.setAttribute('href','/#hq-pb');ca.innerText='مشكلتي';li.parentNode.insertBefore(c,li);}
+ });}
+function hidePaused(){
+ document.querySelectorAll('a[href*="/products/"]').forEach(function(a){if(a.dataset.hqp)return;if(isPaused(a.getAttribute('href'))&&!a.closest('article.prose,.prose')){a.dataset.hqp=1;var card=a.closest('article')||a.closest('li')||a.closest('[class*="product"]');if(card&&card!==document.body&&!card.querySelector('main'))card.style.display='none';}});}
+function product(){
+ if(!/\/products\//.test(location.pathname))return;var m=document.querySelector('main');if(!m)return;css();
+ var s=slug(location.pathname);var txt=(m.innerText||'').slice(0,300);
+ var buy=[...m.querySelectorAll('button')].filter(function(b){return /اشتري الآن|أضف للسلة/.test(b.innerText)});
+ if(PAUSED.indexOf(s)>-1){buy.forEach(function(b){b.disabled=true;b.style.opacity=.45;b.style.pointerEvents='none';});
+  if(!m.querySelector('.hq-off')&&buy[0]){var d=document.createElement('div');d.className='hq-off';d.innerHTML='<b>هذي الخدمة غير متوفرة حالياً.</b> نجهزها وترجع قريباً. وإذا موضوعك مستعجل، <a href="'+CONSULT+'">ابدأ باستشارة ثلث ساعة</a> ونقول لك وش أقرب طريق.';(buy[0].closest('form')||buy[0].parentNode).before(d);}
+  return;}
+ if(/تسويها بنفسك/.test(txt)&&s.indexOf('حزمة')<0&&s.indexOf('المنفذ-ضده')<0&&buy[0]&&!m.querySelector('.hq-up')){
+  var u=document.createElement('div');u.className='hq-up';u.innerHTML='تبي الأدلة العشرة كلها؟ <a href="'+BUNDLE+'">الحزمة بـ 399 بدل 601 ←</a>';(buy[0].closest('form')||buy[0].parentNode).before(u);}
+ if(/تتبع-الأموال|الشركات-والشركاء|الإفصاح/.test(s)&&!m.querySelector('.hq-cs')&&buy[0]){
+  var c=document.createElement('div');c.className='hq-cs';c.innerHTML='تبي تعرف إذا عنده سجلات تجارية أو شركات، وكيف تطلع شهادة السجل؟ هذا نشرحه لك في <a href="'+CONSULT+'">استشارة ثلث ساعة</a>: نعطيك الطريقة النظامية اللي نمشي فيها، وجربناها ونفعت.';(buy[0].closest('form')||buy[0].parentNode).after(c);}
+}
+function run(){try{nav();hidePaused();if(/^\/?$/.test(location.pathname))home();product();}catch(e){}}
+setInterval(run,800);run();
+})();
