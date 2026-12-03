@@ -94,6 +94,7 @@ main .section-benefits svg{width:24px!important;height:24px!important;stroke:#5A
 @media(max-width:760px){#hq-pb .g{grid-template-columns:minmax(0,1fr)}.product-gallery img{height:auto!important;aspect-ratio:1/1;object-fit:cover!important}nav[aria-label*='breadcrumb'] li:last-child,nav[aria-label*='Breadcrumb'] li:last-child,[class*='breadcrumb'] li:last-child{display:none}}
 
 /* v4: skeptics + share */
+#hq-tk .r{display:block;position:relative;background:#fff;border:1px solid #EADFD0;border-radius:14px;padding:13px 14px 13px 34px;margin:10px 0;text-decoration:none;color:#2E1F14}#hq-tk .r b{display:block;font-size:15.5px;margin-bottom:4px}#hq-tk .r span{display:block;font-size:13.5px;line-height:1.75;color:#6B4A2E}#hq-tk .r i{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-style:normal;color:#B8893B;font-size:20px}
 #hq-mx .bx{background:#fff;border:1px solid #EADFD0;border-radius:16px;padding:16px 14px 6px}
 #hq-mx ol.fl{list-style:none;margin:0;padding:0;counter-reset:f}
 #hq-mx ol.fl li{counter-increment:f;position:relative;padding:0 40px 14px 0}
@@ -171,7 +172,7 @@ function home(){
  bd.innerHTML='<div class="in"><a href="'+BUNDLE+'">'+ic('bd')+'<div class="x"><b>موضوعك فيه أكثر من خطوة؟</b><span>عشرة أدلة مرتبة على خطوات طلب التنفيذ، من رفعه لين التظلم</span></div><i>‹</i></a></div>';
  m.insertBefore(h,m.firstChild.nextSibling);
  var hs=document.getElementById('hq-hs');
- h.after(pb); pb.after(st); st.after(mxs); mxs.after(tp); if(hs){h.after(hs);}
+ h.after(pb); pb.after(st); st.after(mxs);var tk=document.createElement('section');tk.id='hq-tk';tk.className='hq-sec';tk.innerHTML='<div class="in"><h2>سلّفت أحد وما رجّع؟</h2><p class="s">أول شي شف وش في يدك:</p><a class="r" href="'+P+'حقك-عند-المدين-حزمة-طالب-التنفيذ"><b>عندك سند لأمر أو إقرار بالدين في ناجز؟</b><span>هذا سند تنفيذي، ترفع فيه طلب تنفيذ على طول. الأدلة العشرة تمشيك من رفع الطلب لين يوصلك حقك.</span><i>‹</i></a><a class="r" href="https://wa.me/966112479970?text='+encodeURIComponent('السلام عليكم، سلّفت شخص وما رجّع لي، وعندي حوالة ومحادثة')+'"><b>ما عندك إلا حوالة ومحادثة؟</b><span>تحتاج تثبت الدين أول، بصلح في تراضي أو دعوى في ناجز. راسلنا على واتساب ونقول لك من وين تبدأ.</span><i>‹</i></a><a class="r" href="'+P+'عليك-طلب-تنفيذ-دليل-المنفذ-ضده"><b>تسلّفت وجاك تنفيذ؟</b><span>دليل المنفذ ضده بـ49: مهلتك بعد التبليغ، ووش يلزمك، ووش يحميك.</span><i>‹</i></a></div>';h.after(tk);; mxs.after(tp); if(hs){h.after(hs);}
  kids.forEach(function(c){var t=(c.querySelector('h1,h2,h3')||{}).innerText||'';
   if(/وش وضعك|ابدأ بخطوة صغيرة|^\s*خدمات التنفيذ|الدعاوى والترافع/.test(t)||/section-call-to-action|section-hero|section-benefits/.test(c.className))c.style.display='none';
   if(/تبي تسويها بنفسك/.test(t))c.before(bd);});
