@@ -105,7 +105,7 @@ main .section-benefits svg{width:24px!important;height:24px!important;stroke:#5A
 #hq-st a.st em{font-size:13px!important;padding:7px 12px!important;background:#5A3A28!important;color:#F2D7A6!important}
 #hq-st a.st .bx{min-height:64px}
 #hq-who .in{font-size:14px!important;color:#5A3A28!important;background:#F6EEE3;border:0!important;border-radius:16px;padding:16px!important}
-#hq-who a{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;padding:0 18px;border-radius:99px;background:#2E7D4F;color:#fff!important}
+#hq-who a{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;padding:0 18px;border-radius:99px;border:1.5px solid #5A3A28;color:#5A3A28!important}
 .hq-as{font-size:13.5px!important;color:#5A3A28!important;background:#F3FAF5;border-radius:12px;padding:10px 12px}
 .hq-up,.hq-cs,.hq-pv{font-size:14px!important}
 footer a{display:inline-block;padding:8px 0}
@@ -127,7 +127,7 @@ function home(){
  pb.className='hq-sec';pb.innerHTML='<div class="in"><h2>مشاكل نسمعها كل يوم</h2><p class="s">اختر اللي يشبه وضعك</p><div class="g">'+CARDS.map(function(c){return '<a class="c '+(c[4]||'')+'" href="'+c[2]+'">'+ic(c[5])+'<span class="x"><b>'+c[0]+'</b><span>'+c[1]+'</span></span><em>‹</em></a>'}).join('')+'</div></div>';
  var tp=document.createElement('section');tp.id='hq-tip';tp.className='hq-sec';tp.innerHTML='<div class="in"><h2>ثلاث معلومات تنفعك حتى لو ما اشتريت شي</h2><p class="s">أكثر أخطاء نشوفها في طلبات التنفيذ</p><ol><li>خانة السبب في ناجز قصيرة. اكتب فيها الطلب، والمادة اللي يقوم عليها، والقرينة، في سطرين. والتفاصيل حطها في خطاب ترفقه.</li><li>الطلب العام بدون قرينة غالباً يرجع. كل طلب يحتاج سبب نظامي وإثبات معه.</li><li>إذا صدر قرار تشوفه غلط، مهلة التظلم عشرة أيام عمل من صدوره. لا تنتظر.</li></ol></div>';
  var st=document.createElement('section');st.id='hq-st';st.className='hq-sec';st.innerHTML='<div class="in"><h2>وين وصل طلبك؟</h2><p class="s">اضغط على اللي يشبه وضعك الحين، ويفتح لك دليله</p><ol>'+STG.map(function(x,i){return '<li><a class="st" href="'+P+x[2]+'"><span class="n">'+(i+1)+'</span><span class="bx"><span class="x"><b>'+x[0]+'</b><span>'+x[1]+'</span></span><em>الدليل ‹</em></span></a></li>'}).join('')+'</ol></div>';
- var wo=document.createElement('section');wo.id='hq-who';wo.className='hq-sec';wo.innerHTML='<div class="in">حقوقي بالشراكة مع أعز للاستشارات، وما يحتاج ترخيص يتولاه محامون مرخّصون متعاونون معنا.<br>سؤال عن دليل قبل الشراء؟ <a href="https://wa.me/966112479970">واتساب 0112479970</a></div>';
+ var wo=document.createElement('section');wo.id='hq-who';wo.className='hq-sec';wo.innerHTML='<div class="in">حقوقي بالشراكة مع أعز للاستشارات، وما يحتاج ترخيص يتولاه محامون مرخّصون متعاونون معنا.<br>سؤال عن دليل قبل الشراء؟<br><a href="https://wa.me/966112479970">اسألنا على واتساب</a></div>';
  var bd=document.createElement('section');bd.id='hq-bd';bd.className='hq-sec';
  bd.innerHTML='<div class="in"><a href="'+BUNDLE+'">'+ic('bd')+'<div class="x"><b>موضوعك فيه أكثر من خطوة؟</b><span>عشرة أدلة مرتبة على خطوات طلب التنفيذ، من رفعه لين التظلم</span></div><i>‹</i></a></div>';
  m.insertBefore(h,m.firstChild.nextSibling);
