@@ -95,7 +95,7 @@ main .section-benefits svg{width:24px!important;height:24px!important;stroke:#5A
 
 /* v3: brand heading font (KFGQPC KSA Heading) for h1/h2 only; body stays HQ AN for small-screen legibility */
 #hq-hero h1,.hq-sec h2,main h1{font-family:"HQ KSA H","HQ AN",sans-serif!important;font-weight:400!important;letter-spacing:0!important}
-#hq-hero h1{font-size:clamp(24px,6.6vw,40px)!important;line-height:1.65!important}
+#hq-hero h1{font-size:clamp(26px,7vw,42px)!important;line-height:1.6!important}#hq-hero h1 .l2{display:block;font-size:.74em;color:#7A5238}
 .hq-sec h2{font-size:20px!important;line-height:1.6!important;margin-bottom:8px!important}
 main h1{line-height:1.6!important}
 @media(min-width:900px){.hq-sec h2{font-size:26px!important}}
@@ -128,7 +128,7 @@ function home(){
  var kids=[...m.children];if(kids.length<5)return false;
  css();
  var h=document.createElement('section');h.id='hq-hero';
- h.innerHTML='<div class="in"><span class="k">أدلة وخدمات التنفيذ في السعودية</span><h1>حقك واقف في التنفيذ؟<br>نوريك وش تكتب في ناجز، ووش تثبت</h1><p>خطوة خطوة، بصور من ناجز وبالمادة اللي يقوم عليها كل طلب. وإذا عليك تنفيذ، نوضح لك وش يلزمك ووش يحميك.</p><div class="b"><a class="p" href="#hq-st">لي حق عند أحد</a><a class="s" href="'+DEBTOR+'">علي طلب تنفيذ</a></div><div class="t">مكتوب من واقع طلبات التنفيذ، بلغة واضحة</div></div>';
+ h.innerHTML='<div class="in"><span class="k">أدلة وخدمات التنفيذ في السعودية</span><h1>حقك واقف في التنفيذ؟<br><span class="l2">نوريك وش تكتب في ناجز، ووش تثبت</span></h1><p>خطوة خطوة، بصور من ناجز وبالمادة اللي يقوم عليها كل طلب. وإذا عليك تنفيذ، نوضح لك وش يلزمك ووش يحميك.</p><div class="b"><a class="p" href="#hq-st">لي حق عند أحد</a><a class="s" href="'+DEBTOR+'">علي طلب تنفيذ</a></div><div class="t">مكتوب من واقع طلبات التنفيذ، بلغة واضحة</div></div>';
  var pb=document.createElement('section');pb.id='hq-pb';
  pb.className='hq-sec';pb.innerHTML='<div class="in"><h2>مشاكل نسمعها كل يوم</h2><p class="s">اختر اللي يشبه وضعك</p><div class="g">'+CARDS.map(function(c){return '<a class="c '+(c[4]||'')+'" href="'+c[2]+'">'+ic(c[5])+'<span class="x"><b>'+c[0]+'</b><span>'+c[1]+'</span></span><em>‹</em></a>'}).join('')+'</div></div>';
  var tp=document.createElement('section');tp.id='hq-tip';tp.className='hq-sec';tp.innerHTML='<div class="in"><h2>ثلاث معلومات تنفعك حتى لو ما اشتريت شي</h2><p class="s">أكثر أخطاء نشوفها في طلبات التنفيذ</p><ol><li>خانة السبب في ناجز قصيرة. اكتب فيها الطلب، والمادة اللي يقوم عليها، والقرينة، في سطرين. والتفاصيل حطها في خطاب ترفقه.</li><li>الطلب العام بدون قرينة غالباً يرجع. كل طلب يحتاج سبب نظامي وإثبات معه.</li><li>إذا صدر قرار تشوفه غلط، مهلة التظلم عشرة أيام عمل من صدوره. لا تنتظر.</li></ol></div>';
