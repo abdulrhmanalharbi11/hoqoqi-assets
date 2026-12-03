@@ -42,15 +42,18 @@ function css(){if(document.getElementById('hq-st-css'))return;var l=document.cre
 #hq-pb a.c.cs{background:#FFF8EC;border-color:#EFD9B0}
 #hq-pb a.c.cs span{color:#9A7A4C}
 
-#hq-st .rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-#hq-st .rail::-webkit-scrollbar{display:none}
-#hq-st a.st{flex:0 0 46%;scroll-snap-align:start;position:relative;background:#fff;border:1px solid #EADFD0;border-radius:16px;padding:14px 12px 12px;text-decoration:none!important;color:#2E1C11!important;display:flex;flex-direction:column;gap:6px}
-#hq-st a.st .n{width:28px;height:28px;border-radius:50%;background:#F2D7A6;color:#5A3A28;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
-#hq-st a.st b{font-size:14.5px;line-height:1.6;color:#5A3A28}
-#hq-st a.st span{font-size:12.5px;line-height:1.7;color:#8A6E58}
-#hq-st a.st:not(:last-child):after{content:'';position:absolute;top:27px;left:-11px;width:12px;height:1.5px;background:#D9C4A8}
-#hq-st .hint{font-size:12px;color:#8A6E58;margin-top:2px}
-@media(min-width:900px){#hq-st .rail{overflow:visible;flex-wrap:nowrap}#hq-st a.st{flex:1 1 0}#hq-st .hint{display:none}}
+#hq-st ol{list-style:none;margin:0;padding:0;position:relative}
+#hq-st ol:before{content:'';position:absolute;right:17px;top:22px;bottom:22px;width:2px;background:#E4D3BC}
+#hq-st li{position:relative;margin:0 0 10px}
+#hq-st a.st{display:flex;align-items:center;gap:12px;text-decoration:none!important;color:#2E1C11!important}
+#hq-st a.st .n{position:relative;z-index:1;flex:0 0 36px;height:36px;border-radius:50%;background:#5A3A28;color:#F2D7A6;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px #FBF7F1}
+#hq-st a.st .bx{flex:1;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #EADFD0;border-radius:14px;padding:12px 14px;transition:border-color .15s,box-shadow .15s}
+#hq-st a.st:active .bx,#hq-st a.st:hover .bx{border-color:#B8862F;box-shadow:0 4px 14px rgba(90,58,40,.08)}
+#hq-st a.st .x{flex:1;min-width:0}
+#hq-st a.st b{display:block;font-size:15px;line-height:1.6;color:#5A3A28}
+#hq-st a.st .x span{display:block;font-size:12.5px;line-height:1.7;color:#8A6E58}
+#hq-st a.st em{font-style:normal;flex:0 0 auto;font-size:12px;font-weight:700;color:#A8742F;background:#FFF4E2;border-radius:999px;padding:5px 10px;white-space:nowrap}
+@media(min-width:900px){#hq-st ol{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}#hq-st ol:before{display:none}}
 .hq-as{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0;font-size:12.5px;color:#6B5443;line-height:1.7}
 .hq-as span:before{content:'✓';color:#2E7D4F;font-weight:700;margin-left:5px}
 .hq-pv{margin:12px 0;background:#F6EEE3;border-radius:14px;padding:11px 14px;font-size:13.5px;line-height:1.8;color:#2E1C11}
@@ -98,7 +101,7 @@ var CARDS=[
 ['طلبي انرفض، والحين؟','تقرأ سبب الرفض، وتتظلم في مهلته',P+'رفض-الطلب-والتظلم','وش تسوي بعد الرفض','','rej'],
 ['علي إيقاف خدمات من سنين','متى ينرفع، وكيف تحمي نفسك وأنت تفصح',DEBTOR,'وش يلزمك ووش يحميك','','ban'],
 ['كيف أعرف إذا عنده سجلات تجارية أو شركات، وأطلع شهادة السجل؟','نعطيك الطريقة النظامية اللي نمشي فيها، وجربناها ونفعت',CONSULT,'نشرحها لك في استشارة','cs','cr']];
-var STG=[["رفع الطلب والتبليغ", "السند والخانات وأسباب الرفض", "رفع-طلب-التنفيذ-والتبليغ"], ["مضت المهلة وما أفصح", "الإفصاح منه ومن غيره", "دليل-الإفصاح-في-التنفيذ"], ["تتبع أمواله", "القرائن والاستجواب", "تتبع-الأموال-والاستجواب"], ["الحجز وتحويل المبلغ", "وش يجوز حجزه وكيف يوصلك", "الحجز-وتحويل-المبالغ"], ["منع السفر والغرامة", "متى تصدر ومتى تنرفع", "منع-السفر-والغرامة-والحبس"], ["انرفض طلبك", "سبب الرفض والتظلم", "رفض-الطلب-والتظلم"]];
+var STG=[["تبي ترفع طلب التنفيذ","وش يخلي ورقتك سند تنفيذي، وأكثر أسباب الرفض","رفع-طلب-التنفيذ-والتبليغ"],["بلّغته وما أفصح عن أمواله","كيف تلزمه يفصح، ومتى تلزم غيره","دليل-الإفصاح-في-التنفيذ"],["تحس إنه مخبّي أمواله","وش يعتبر قرينة، وكيف تطلب استجوابه","تتبع-الأموال-والاستجواب"],["طلعت له أموال أو راتب","وش يجوز حجزه، وكيف يتحول المبلغ لك","الحجز-وتحويل-المبالغ"],["مضت المدة وما سدد","منع السفر والغرامة اليومية: متى تصدر","منع-السفر-والغرامة-والحبس"],["انرفض طلبك","كيف تقرأ السبب، ووش تكتب في التظلم","رفض-الطلب-والتظلم"]];
 function home(){
  var m=document.querySelector('main');if(!m||document.getElementById('hq-hero'))return !!document.getElementById('hq-hero');
  var kids=[...m.children];if(kids.length<5)return false;
@@ -108,7 +111,7 @@ function home(){
  var pb=document.createElement('section');pb.id='hq-pb';
  pb.className='hq-sec';pb.innerHTML='<div class="in"><h2>مشاكل نسمعها كل يوم</h2><p class="s">اختر اللي يشبه وضعك</p><div class="g">'+CARDS.map(function(c){return '<a class="c '+(c[4]||'')+'" href="'+c[2]+'">'+ic(c[5])+'<span class="x"><b>'+c[0]+'</b><span>'+c[1]+'</span></span><em>‹</em></a>'}).join('')+'</div></div>';
  var tp=document.createElement('section');tp.id='hq-tip';tp.className='hq-sec';tp.innerHTML='<div class="in"><h2>ثلاث معلومات تنفعك حتى لو ما اشتريت شي</h2><p class="s">أكثر أخطاء نشوفها في طلبات التنفيذ</p><ol><li>خانة السبب في ناجز قصيرة. اكتب فيها الطلب، والمادة اللي يقوم عليها، والقرينة، في سطرين. والتفاصيل حطها في خطاب ترفقه.</li><li>الطلب العام بدون قرينة غالباً يرجع. كل طلب يحتاج سبب نظامي وإثبات معه.</li><li>إذا صدر قرار تشوفه غلط، مهلة التظلم عشرة أيام عمل من صدوره. لا تنتظر.</li></ol></div>';
- var st=document.createElement('section');st.id='hq-st';st.className='hq-sec';st.innerHTML='<div class="in"><h2>وين وصل طلبك؟</h2><p class="s">اختر المرحلة اللي أنت فيها، ولكل مرحلة دليلها</p><div class="rail">'+STG.map(function(x,i){return '<a class="st" href="'+P+x[2]+'"><span class="n">'+(i+1)+'</span><b>'+x[0]+'</b><span>'+x[1]+'</span></a>'}).join('')+'</div><div class="hint">اسحب لباقي المراحل ←</div></div>';
+ var st=document.createElement('section');st.id='hq-st';st.className='hq-sec';st.innerHTML='<div class="in"><h2>وين وصل طلبك؟</h2><p class="s">اضغط على اللي يشبه وضعك الحين، ويفتح لك دليله</p><ol>'+STG.map(function(x,i){return '<li><a class="st" href="'+P+x[2]+'"><span class="n">'+(i+1)+'</span><span class="bx"><span class="x"><b>'+x[0]+'</b><span>'+x[1]+'</span></span><em>الدليل ‹</em></span></a></li>'}).join('')+'</ol></div>';
  var wo=document.createElement('section');wo.id='hq-who';wo.className='hq-sec';wo.innerHTML='<div class="in">حقوقي بالشراكة مع أعز للاستشارات، وما يحتاج ترخيص يتولاه محامون مرخّصون متعاونون معنا.<br>سؤال عن دليل قبل الشراء؟ <a href="https://wa.me/966112479970">واتساب 0112479970</a></div>';
  var bd=document.createElement('section');bd.id='hq-bd';bd.className='hq-sec';
  bd.innerHTML='<div class="in"><a href="'+BUNDLE+'">'+ic('bd')+'<div class="x"><b>موضوعك فيه أكثر من خطوة؟</b><span>عشرة أدلة مرتبة على خطوات طلب التنفيذ، من رفعه لين التظلم</span></div><i>‹</i></a></div>';
