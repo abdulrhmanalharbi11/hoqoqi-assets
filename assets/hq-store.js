@@ -250,7 +250,7 @@ var GN={'رفع-طلب-التنفيذ-والتبليغ':'01','دليل-الإف�
 var TV={a:['7711806243949546759','أكثر من 660 ألف مشاهدة'],b:['7712184207828831506','أكثر من 210 ألف مشاهدة'],c:['7711085112837950721','أكثر من 140 ألف مشاهدة']};
 function proof(m,s,anchor){if(m.querySelector('.hq-pvw'))return;var n=GN[s]||(s.indexOf('المنفذ-ضده')>-1?'11':(s.indexOf('حزمة')>-1?'03':null));if(!n)return;
  var v=(n=='02'||n=='03')?TV.b:((n=='05'||n=='11')?TV.c:TV.a);
- var d=document.createElement('div');d.className='hq-pvw';d.innerHTML='<b>صفحة من داخل الدليل</b><img loading="lazy" alt="صفحة من الدليل" src="https://raw.githubusercontent.com/abdulrhmanalharbi11/hoqoqi-assets/main/pvw/'+n+'.jpg">';
+ var d=document.createElement('div');d.className='hq-pvw';d.innerHTML='<b>صفحة من داخل الدليل</b><img loading="lazy" alt="صفحة من الدليل" src="https://raw.githubusercontent.com/abdulrhmanalharbi11/hoqoqi-assets/c161a29/pvw/'+n+'.jpg">';
  anchor.before(d);}
 function shareBox(m,s,buy){if(m.querySelector('.hq-sh'))return;var lab=[...m.querySelectorAll('span,p,div')].filter(function(e){return !e.children.length&&/مشاركة الخدمة/.test(e.textContent)})[0];var row=lab&&lab.parentElement;
  var t=((m.querySelector('h1')||{}).innerText||document.title).trim();var u=location.origin+location.pathname;
