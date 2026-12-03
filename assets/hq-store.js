@@ -1,3 +1,8 @@
+;(function(){if(window.__hqSh)return;window.__hqSh=1;var R=[['الهاتف (للتواصل عند التوصيل)','رقم الجوال'],['للتواصل عند التوصيل','للتواصل'],['عند التوصيل',''],['خدمة واحد ','خدمة واحدة '],['خدمة واحد','خدمة واحدة']];
+function fix(root){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){var t=n.nodeValue,o=t;for(var i=0;i<R.length;i++){if(t.indexOf(R[i][0])>-1&&!(R[i][0]=='خدمة واحد'&&t.indexOf('خدمة واحدة')>-1))t=t.split(R[i][0]).join(R[i][1]);}if(t!==o)n.nodeValue=t;}}
+function watch(r){fix(r);new MutationObserver(function(){fix(r)}).observe(r,{subtree:true,childList:true,characterData:true});}
+var A=Element.prototype.attachShadow;Element.prototype.attachShadow=function(o){var r=A.call(this,Object.assign({},o,{mode:'open'}));try{watch(r)}catch(e){}return r};
+if(document.body)watch(document.body);else document.addEventListener('DOMContentLoaded',function(){watch(document.body)});})();
 (function(){
 var PAUSED=['مذكرة-في-قضيتك','قسمة-تركة','اعتراض-على-حكم','رفع-دعوى','قضية-كاملة-لين-الحكم'];
 var P='/products/';
