@@ -111,6 +111,15 @@ if(GS.indexOf(s)>-1||s.indexOf('حزمة')>-1||s.indexOf('المنفذ-ضده')>
  if(/تتبع-الأموال|الشركات-والشركاء|الإفصاح/.test(s)&&!m.querySelector('.hq-cs')&&buy[0]){
   var c=document.createElement('div');c.className='hq-cs';c.innerHTML='تبي تعرف إذا عنده سجلات تجارية أو شركات، وكيف تطلع شهادة السجل؟ هذا نشرحه لك في <a href="'+CONSULT+'">استشارة ثلث ساعة</a>: نعطيك الطريقة النظامية اللي نمشي فيها، وجربناها ونفعت.';(buy[0].closest('form')||buy[0].parentNode).after(c);}
 }
-function run(){try{nav();hidePaused();if(/^\/?$/.test(location.pathname))home();product();}catch(e){}}
-setInterval(run,800);run();
+function drawer(){
+ var st=document.querySelector('header')&&document.querySelector('header').closest('.sticky')||document.querySelector('header');
+ if(st){var hh=Math.round(st.getBoundingClientRect().height);if(hh>30){document.documentElement.style.setProperty('--header-h',hh+'px');var dl=document.getElementById('mobile-drawer');if(dl)dl.style.top=hh+'px';}}
+ var dl=document.getElementById('mobile-drawer');var open=dl&&dl.hasAttribute('open');var tip=document.getElementById('hq-close-tip');
+ var btn=[...document.querySelectorAll('header button')].find(function(x){return x.getAttribute('aria-label')=='Toggle menu'});
+ if(open&&btn&&btn.offsetParent){if(!tip){tip=document.createElement('div');tip.id='hq-close-tip';tip.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>اضغط هنا ويرجعك</span>';tip.style.cssText='position:fixed;z-index:9999;display:flex;align-items:center;gap:6px;flex-direction:row-reverse;background:#5A3A28;color:#FBF8F3;font-size:12px;font-weight:700;border-radius:99px;padding:5px 12px;pointer-events:none;box-shadow:0 4px 12px rgba(90,58,40,.25)';document.body.appendChild(tip);}
+  var r=btn.getBoundingClientRect();tip.style.top=Math.round(r.top+r.height/2-13)+'px';tip.style.right=Math.round(innerWidth-r.left+4)+'px';tip.style.display='flex';}
+ else if(tip)tip.style.display='none';
+}
+function run(){try{drawer();nav();hidePaused();if(/^\/?$/.test(location.pathname))home();product();}catch(e){}}
+setInterval(run,800);document.addEventListener('click',function(){setTimeout(drawer,60);setTimeout(drawer,400);},true);run();
 })();
