@@ -1,6 +1,6 @@
 window.HUP2=async function(jobs){const W=ms=>new Promise(r=>setTimeout(r,ms));
 const K=await crypto.subtle.importKey('raw',new Uint8Array(window.HK.match(/../g).map(h=>parseInt(h,16))),'AES-GCM',false,['decrypt']);
-async function F(fid,name,type){const b=new Uint8Array(await (await fetch('https://raw.githubusercontent.com/abdulrhmanalharbi11/hoqoqi-assets/a516463/enc/'+fid+'.bin')).arrayBuffer());return new File([await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},K,b.slice(12))],name,{type:type});}
+async function F(fid,name,type){const b=new Uint8Array(await (await fetch('https://raw.githubusercontent.com/abdulrhmanalharbi11/hoqoqi-assets/'+(window.HREF||"main")+'/enc/'+fid+'.bin')).arrayBuffer());return new File([await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},K,b.slice(12))],name,{type:type});}
 let btns=[];for(let t=0;t<30&&!(btns=[...document.querySelectorAll('button')].filter(b=>b.innerText.trim()=='استبدال')).length;t++)await W(500);
 const lab=b=>{let p=b;for(let i=0;i<4;i++)p=p.parentElement;return p.innerText.replace(/\s+/g,' ').slice(0,70)};const out=[btns.map(lab)];
 for(const [match,fid,name,type] of jobs){btns=[...document.querySelectorAll('button')].filter(b=>b.innerText.trim()=='استبدال');const idx=btns.findIndex(b=>lab(b).includes(match));if(idx<0){out.push('nomatch '+match);continue}
