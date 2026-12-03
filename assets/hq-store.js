@@ -9,45 +9,62 @@ var GUIDES='https://hqoqi.zid.store/categories/1797931';
 function slug(h){try{return decodeURIComponent((h||'').split('/products/')[1]||'').replace(/\/$/,'')}catch(e){return ''}}
 function isPaused(h){var s=slug(h);return s&&PAUSED.indexOf(s)>-1;}
 function css(){if(document.getElementById('hq-st-css'))return;var l=document.createElement('style');l.id='hq-st-css';l.textContent=`
-#hq-hero{background:radial-gradient(circle at 85% 0%,rgba(201,154,78,.16),transparent 55%),#F6EEE3;color:#2E1C11;padding:44px 20px 38px;text-align:center;border-bottom:1px solid #EADFD0}
-#hq-hero .in{max-width:760px;margin:0 auto}
-#hq-hero .k{display:inline-block;background:#fff;border:1px solid #EADFD0;color:#8A6E58;border-radius:99px;padding:4px 16px;font-size:13px;margin-bottom:14px}
-#hq-hero h1{font-weight:800;font-size:clamp(28px,6.4vw,46px);line-height:1.45;margin:0 0 10px;color:#5A3A28}
-#hq-hero p{color:#6E5644;font-size:16px;line-height:1.8;margin:0 0 22px}
-#hq-hero .b{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-#hq-hero .b a{flex:1 1 220px;max-width:300px;border-radius:16px;padding:14px 18px;font-weight:700;font-size:16px;text-decoration:none!important}
+#hq-hero{background:radial-gradient(circle at 85% 0%,rgba(201,154,78,.16),transparent 55%),#F6EEE3;color:#2E1C11;padding:32px 18px 22px;text-align:center}
+#hq-hero .in{max-width:720px;margin:0 auto}
+#hq-hero .k{display:inline-block;background:#fff;border:1px solid #EADFD0;color:#8A6E58;border-radius:99px;padding:3px 14px;font-size:12px;margin-bottom:12px}
+#hq-hero h1{font-weight:800;font-size:clamp(25px,6vw,40px);line-height:1.5;margin:0 0 8px;color:#5A3A28}
+#hq-hero p{color:#6E5644;font-size:15px;line-height:1.85;margin:0 0 18px}
+#hq-hero .b{display:flex;gap:8px;justify-content:center}
+#hq-hero .b a{flex:1 1 0;max-width:260px;border-radius:14px;padding:12px 10px;font-weight:700;font-size:15px;text-decoration:none!important;display:flex;align-items:center;justify-content:center;gap:6px}
 #hq-hero .b a.p{background:#5A3A28;color:#FBF8F3!important}
 #hq-hero .b a.s{background:#fff;color:#5A3A28!important;border:1.5px solid #D9C4AC}
-#hq-hero .t{margin-top:16px;font-size:13px;color:#8A6E58}
-#hq-pb{padding:36px 16px;background:#FBF8F3}#hq-pb .in,#hq-bd .in{max-width:1100px;margin:0 auto}
-#hq-pb h2,#hq-bd h2{font-weight:800;font-size:26px;color:#5A3A28;margin:0 0 6px}
-#hq-pb .s{color:#8A6E58;font-size:14px;margin:0 0 18px}
-#hq-pb .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-#hq-pb a.c{display:flex;flex-direction:column;gap:8px;background:#fff;border:1.5px solid #EADFD0;border-radius:18px;padding:18px;text-decoration:none!important;color:#2E1C11!important;transition:border-color .15s,transform .15s}
-#hq-pb a.c:hover{border-color:#C99A4E;transform:translateY(-2px)}
-#hq-pb a.c b{font-size:18px;line-height:1.6;color:#3A2416}
-#hq-pb a.c span{font-size:13px;color:#8A6E58;line-height:1.7}
-#hq-pb a.c em{font-style:normal;font-size:13px;font-weight:700;color:#2E7D4F;margin-top:auto}
-#hq-pb a.c.cs{background:#FFF8EC;border-color:#E9CF9F}#hq-pb a.c.cs em{color:#A8742F}
-#hq-bd{padding:8px 16px 32px;background:#FBF8F3}
-#hq-bd a{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:#fff;border:1.5px solid #EADFD0;color:#2E1C11!important;border-radius:20px;padding:20px 22px;text-decoration:none!important}
-#hq-bd a b{font-size:19px;color:#5A3A28}#hq-bd a span{font-size:14px;color:#8A6E58}#hq-bd a i{font-style:normal;background:#F3E7D6;color:#5A3A28;border-radius:12px;padding:8px 16px;font-weight:700}
-.hq-up{margin:12px 0;background:#F3FAF5;border:1.5px solid #BFE0CB;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.7}
+#hq-hero .t{margin-top:12px;font-size:12px;color:#8A6E58}
+#hq-hs{background:#F6EEE3!important;padding:0 18px 26px!important;border-bottom:1px solid #EADFD0}
+#hq-hs .hq-hs-h,#hq-hs .hq-hs-sub{display:none!important}
+#hq-hs .hq-hs-in{max-width:720px;margin:0 auto}
+#hq-hs .hq-bl-s{margin-top:0!important;padding:2px 14px!important}
+#hq-hs .hq-bl-s input{font-size:14px!important;padding:9px 0!important}
+#hq-hs .hq-hs-tags{margin-top:10px!important;justify-content:center}
+#hq-hs .hq-hs-tags button{font-size:12px!important;padding:5px 12px!important}
+.hq-sec{padding:30px 16px;background:#FBF8F3}.hq-sec .in{max-width:1000px;margin:0 auto}
+.hq-sec h2{font-weight:800;font-size:22px;line-height:1.5;color:#5A3A28;margin:0 0 4px}
+.hq-sec .s{color:#8A6E58;font-size:13px;margin:0 0 14px}
+#hq-pb .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#hq-pb a.c{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #EADFD0;border-radius:16px;padding:14px;text-decoration:none!important;color:#2E1C11!important;transition:border-color .15s,box-shadow .15s}
+#hq-pb a.c:hover{border-color:#C99A4E;box-shadow:0 6px 18px rgba(90,58,40,.07)}
+.hq-ic{flex:0 0 42px;width:42px;height:42px;border-radius:12px;background:#F6EEE3;display:flex;align-items:center;justify-content:center}
+.hq-ic svg{width:22px;height:22px;fill:none;stroke:#5A3A28;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hq-ic svg .f{fill:#F2D7A6;stroke:none}
+#hq-pb a.c .x{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#hq-pb a.c b{font-size:15px;line-height:1.6;color:#3A2416;font-weight:700}
+#hq-pb a.c span{font-size:12.5px;color:#8A6E58;line-height:1.7}
+#hq-pb a.c em{font-style:normal;flex:0 0 auto;font-size:18px;color:#B8862F}
+#hq-pb a.c.cs{background:#FFF8EC;border-color:#EFD9B0}
+#hq-pb a.c.cs span{color:#9A7A4C}
+#hq-tip .in{background:#F6EEE3;border-radius:18px;padding:20px}
+#hq-tip ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:t}
+#hq-tip li{counter-increment:t;display:flex;gap:10px;font-size:14px;line-height:1.85;color:#2E1C11}
+#hq-tip li:before{content:counter(t);flex:0 0 26px;height:26px;border-radius:50%;background:#5A3A28;color:#F2D7A6;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+#hq-bd a{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #EADFD0;border-radius:16px;padding:16px;text-decoration:none!important;color:#2E1C11!important}
+#hq-bd a .x{flex:1}#hq-bd a b{font-size:16px;color:#5A3A28;display:block}#hq-bd a span{font-size:13px;color:#8A6E58;line-height:1.7}
+#hq-bd a i{font-style:normal;font-size:18px;color:#B8862F}
+main section.section-benefits{padding:26px 16px!important}
+.hq-up{margin:12px 0;background:#F3FAF5;border:1px solid #BFE0CB;border-radius:14px;padding:11px 14px;font-size:13.5px;line-height:1.75}
 .hq-up a{color:#2E7D4F!important;font-weight:700}
-.hq-cs{margin:12px 0;background:#FFF8EC;border:1.5px solid #E9CF9F;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.7}
+.hq-cs{margin:12px 0;background:#FFF8EC;border:1px solid #EFD9B0;border-radius:14px;padding:11px 14px;font-size:13.5px;line-height:1.75}
 .hq-cs a{color:#A8742F!important;font-weight:700}
-.hq-off{margin:14px 0;background:#FDF5F2;border:1.5px solid #E9B9AC;border-radius:14px;padding:14px;font-size:15px;line-height:1.8}
+.hq-off{margin:14px 0;background:#FDF5F2;border:1px solid #E9B9AC;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.8}
 .hq-off a{color:#5A3A28!important;font-weight:700}
-#hq-tip{padding:4px 16px 30px;background:#FBF8F3}#hq-tip .in{max-width:1100px;margin:0 auto;background:#F6EEE3;border-radius:20px;padding:22px}#hq-tip h2{font-weight:800;font-size:22px;color:#5A3A28;margin:0 0 4px}#hq-tip .s{color:#8A6E58;font-size:14px;margin:0 0 14px}#hq-tip ol{margin:0;padding:0 20px 0 0;display:flex;flex-direction:column;gap:10px}#hq-tip li{font-size:15px;line-height:1.9;color:#2E1C11}
-@media(max-width:900px){#hq-pb .g{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){#hq-pb .g{grid-template-columns:minmax(0,1fr)}}
 `;document.head.appendChild(l);}
+var IC={"hide": "<circle class=\"f\" cx=\"11\" cy=\"11\" r=\"6\"/><circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"M15.5 15.5L21 21M8.5 10.5h4M10.5 8.5v4\"/>", "write": "<rect class=\"f\" x=\"5\" y=\"3\" width=\"11\" height=\"15\" rx=\"2\"/><path d=\"M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM9 11h6M9 15h4M14 3v4h5\"/>", "co": "<rect class=\"f\" x=\"4\" y=\"9\" width=\"7\" height=\"12\"/><path d=\"M3 21h18M5 21V8l7-4v17M12 21V10h7v11M8 11v1M8 15v1M15 13v1M15 17v1\"/>", "rej": "<circle class=\"f\" cx=\"12\" cy=\"12\" r=\"7\"/><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9 9l6 6M15 9l-6 6\"/>", "ban": "<rect class=\"f\" x=\"6\" y=\"4\" width=\"12\" height=\"16\" rx=\"2\"/><rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/><path d=\"M9 16h6\"/>", "cr": "<rect class=\"f\" x=\"4\" y=\"5\" width=\"16\" height=\"10\" rx=\"2\"/><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M7 9h6M7 13h10M7 17h5M16 8.5l1 1 2-2\"/>", "bd": "<rect class=\"f\" x=\"7\" y=\"3\" width=\"11\" height=\"14\" rx=\"1.5\"/><path d=\"M8 7h9a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zM5 17V4a1 1 0 0 1 1-1h9M10 11h5M10 14h5M10 17h3\"/>"};function ic(k){return '<span class="hq-ic"><svg viewBox="0 0 24 24">'+IC[k]+'</svg></span>';}
 var CARDS=[
-['كيف أثبت إنه يخفي أمواله؟','وش يعتبر قرينة عند الدائرة، وكيف تقدمها في طلب التتبع والاستجواب',P+'تتبع-الأموال-والاستجواب','شوف الطريقة'],
-['ما أعرف المواد، وش أكتب في ناجز؟','كل طلب بمادته وصيغة جاهزة لخانة السبب',BUNDLE,'كل طلب وصيغته'],
-['الشركة قفلت، أو المالك فتح سجل ثاني','متى توصل لحصص الشريك وأرباحه، ومتى تطالب المدير',P+'التنفيذ-على-الشركات-والشركاء','شوف الطريقة'],
-['طلبي انرفض، والحين؟','تقرأ سبب الرفض، وتتظلم في مهلته',P+'رفض-الطلب-والتظلم','وش تسوي بعد الرفض'],
-['علي إيقاف خدمات من سنين','متى ينرفع، وكيف تحمي نفسك وأنت تفصح',DEBTOR,'وش يلزمك ووش يحميك'],
-['كيف أعرف إذا عنده سجلات تجارية أو شركات، وأطلع شهادة السجل؟','نعطيك الطريقة النظامية اللي نمشي فيها، وجربناها ونفعت',CONSULT,'نشرحها لك في استشارة','cs']];
+['كيف أثبت إنه يخفي أمواله؟','وش يعتبر قرينة عند الدائرة، وكيف تقدمها في طلب التتبع والاستجواب',P+'تتبع-الأموال-والاستجواب','شوف الطريقة','','hide'],
+['ما أعرف المواد، وش أكتب في ناجز؟','كل طلب بمادته وصيغة جاهزة لخانة السبب',BUNDLE,'كل طلب وصيغته','','write'],
+['الشركة قفلت، أو المالك فتح سجل ثاني','متى توصل لحصص الشريك وأرباحه، ومتى تطالب المدير',P+'التنفيذ-على-الشركات-والشركاء','شوف الطريقة','','co'],
+['طلبي انرفض، والحين؟','تقرأ سبب الرفض، وتتظلم في مهلته',P+'رفض-الطلب-والتظلم','وش تسوي بعد الرفض','','rej'],
+['علي إيقاف خدمات من سنين','متى ينرفع، وكيف تحمي نفسك وأنت تفصح',DEBTOR,'وش يلزمك ووش يحميك','','ban'],
+['كيف أعرف إذا عنده سجلات تجارية أو شركات، وأطلع شهادة السجل؟','نعطيك الطريقة النظامية اللي نمشي فيها، وجربناها ونفعت',CONSULT,'نشرحها لك في استشارة','cs','cr']];
 function home(){
  var m=document.querySelector('main');if(!m||document.getElementById('hq-hero'))return !!document.getElementById('hq-hero');
  var kids=[...m.children];if(kids.length<5)return false;
@@ -55,18 +72,18 @@ function home(){
  var h=document.createElement('section');h.id='hq-hero';
  h.innerHTML='<div class="in"><span class="k">أدلة وخدمات التنفيذ في السعودية</span><h1>حقك واقف في التنفيذ؟<br>نوريك وش تكتب في ناجز، ووش تثبت</h1><p>خطوة خطوة، بصور من ناجز وبالمادة اللي يقوم عليها كل طلب. وإذا عليك تنفيذ، نوضح لك وش يلزمك ووش يحميك.</p><div class="b"><a class="p" href="#hq-pb">لي حق عند أحد</a><a class="s" href="'+DEBTOR+'">علي طلب تنفيذ</a></div><div class="t">مكتوب من واقع طلبات التنفيذ، بلغة واضحة</div></div>';
  var pb=document.createElement('section');pb.id='hq-pb';
- pb.innerHTML='<div class="in"><h2>مشاكل نسمعها كل يوم</h2><p class="s">اختر اللي يشبه وضعك</p><div class="g">'+CARDS.map(function(c){return '<a class="c '+(c[4]||'')+'" href="'+c[2]+'"><b>'+c[0]+'</b><span>'+c[1]+'</span><em>'+c[3]+' ←</em></a>'}).join('')+'</div></div>';
- var tp=document.createElement('section');tp.id='hq-tip';tp.innerHTML='<div class="in"><h2>ثلاث معلومات تنفعك حتى لو ما اشتريت شي</h2><p class="s">أكثر أخطاء نشوفها في طلبات التنفيذ</p><ol><li>خانة السبب في ناجز قصيرة. اكتب فيها الطلب، والمادة اللي يقوم عليها، والقرينة، في سطرين. والتفاصيل حطها في خطاب ترفقه.</li><li>الطلب العام بدون قرينة غالباً يرجع. كل طلب يحتاج سبب نظامي وإثبات معه.</li><li>إذا صدر قرار تشوفه غلط، مهلة التظلم عشرة أيام عمل من صدوره. لا تنتظر.</li></ol></div>';
- var bd=document.createElement('section');bd.id='hq-bd';
- bd.innerHTML='<div class="in"><a href="'+BUNDLE+'"><div><b>موضوعك فيه أكثر من خطوة؟</b><br><span>عشرة أدلة مرتبة على خطوات طلب التنفيذ، من رفعه لين التظلم</span></div><i>شوف الخطوات</i></a></div>';
+ pb.className='hq-sec';pb.innerHTML='<div class="in"><h2>مشاكل نسمعها كل يوم</h2><p class="s">اختر اللي يشبه وضعك</p><div class="g">'+CARDS.map(function(c){return '<a class="c '+(c[4]||'')+'" href="'+c[2]+'">'+ic(c[5])+'<span class="x"><b>'+c[0]+'</b><span>'+c[1]+'</span></span><em>‹</em></a>'}).join('')+'</div></div>';
+ var tp=document.createElement('section');tp.id='hq-tip';tp.className='hq-sec';tp.innerHTML='<div class="in"><h2>ثلاث معلومات تنفعك حتى لو ما اشتريت شي</h2><p class="s">أكثر أخطاء نشوفها في طلبات التنفيذ</p><ol><li>خانة السبب في ناجز قصيرة. اكتب فيها الطلب، والمادة اللي يقوم عليها، والقرينة، في سطرين. والتفاصيل حطها في خطاب ترفقه.</li><li>الطلب العام بدون قرينة غالباً يرجع. كل طلب يحتاج سبب نظامي وإثبات معه.</li><li>إذا صدر قرار تشوفه غلط، مهلة التظلم عشرة أيام عمل من صدوره. لا تنتظر.</li></ol></div>';
+ var bd=document.createElement('section');bd.id='hq-bd';bd.className='hq-sec';
+ bd.innerHTML='<div class="in"><a href="'+BUNDLE+'">'+ic('bd')+'<div class="x"><b>موضوعك فيه أكثر من خطوة؟</b><span>عشرة أدلة مرتبة على خطوات طلب التنفيذ، من رفعه لين التظلم</span></div><i>‹</i></a></div>';
  m.insertBefore(h,m.firstChild.nextSibling);
  var hs=document.getElementById('hq-hs');
  h.after(pb); pb.after(tp); if(hs){h.after(hs);}
  kids.forEach(function(c){var t=(c.querySelector('h1,h2,h3')||{}).innerText||'';
-  if(/وش وضعك|ابدأ بخطوة صغيرة|^\s*خدمات التنفيذ|الدعاوى والترافع/.test(t)||/section-call-to-action/.test(c.className))c.style.display='none';
+  if(/وش وضعك|ابدأ بخطوة صغيرة|^\s*خدمات التنفيذ|الدعاوى والترافع/.test(t)||/section-call-to-action|section-hero/.test(c.className))c.style.display='none';
   if(/تبي تسويها بنفسك/.test(t))c.before(bd);});
  if(!bd.parentNode)tp.after(bd);
- var w=document.createTreeWalker(m,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){if(n.textContent.indexOf('أتعاب ميسّرة وواضحة من البداية')>-1)n.textContent='نقول لك وش تقدر تسويه بنفسك، ومتى تحتاج مختص';}
+ var w=document.createTreeWalker(m,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){if(/أتعاب مي/.test(n.textContent))n.textContent='نقول لك وش تقدر تسويه بنفسك، ومتى تحتاج مختص';}
  return true;}
 function nav(){
  document.querySelectorAll('header a').forEach(function(a){var t=a.innerText.trim();
