@@ -86,6 +86,9 @@ function home(){
  var w=document.createTreeWalker(m,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){if(/أتعاب مي/.test(n.textContent))n.textContent='نقول لك وش تقدر تسويه بنفسك، ومتى تحتاج مختص';}
  return true;}
 function nav(){
+ var seen={};document.querySelectorAll('header a').forEach(function(a){var t=a.innerText.trim();if(!t||!a.offsetParent)return;var box=a.closest('[role=dialog],aside,nav,div[class*=menu],div[class*=drawer]')||document;var key=t;if(box.__hqs===undefined)box.__hqs={};if(box.__hqs[key]&&/^(المدونة|الصفحة الرئيسية)$/.test(t)){(a.closest('li')||a).style.display='none';}box.__hqs[key]=1;});
+ document.querySelectorAll('header li').forEach(function(li){if(!li.innerText.trim()&&!li.querySelector('img,svg'))li.style.display='none';});
+ document.querySelectorAll('main a[href*="categories/1797931"]').forEach(function(a){if(a.innerText.trim()=='تسويها بنفسك')a.innerText='الأدلة';});
  document.querySelectorAll('header a').forEach(function(a){var t=a.innerText.trim();
   if(a.dataset.hq)return;a.dataset.hq=1;
   if(/^(خدمات التنفيذ|الدعاوى والترافع|استشارة ثلث ساعة|من نحن|جميع التصنيفات)$/.test(t)){(a.closest('li')||a).style.display='none';}
