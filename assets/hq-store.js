@@ -106,7 +106,7 @@ main .section-benefits svg{width:24px!important;height:24px!important;stroke:#5A
 .hq-sh b{display:block;font-size:15px;color:#5A3A28;margin-bottom:2px}
 .hq-sh small{display:block;font-size:13.5px;color:#6E5644;line-height:1.7;margin-bottom:10px}
 .hq-sh .bt{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.hq-sh .bt a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:58px;border-radius:12px;background:#F6EEE3;color:#5A3A28!important;font-size:12.5px;font-weight:700;text-decoration:none!important;cursor:pointer}
+.hq-sh .bt a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:58px;border-radius:12px;background:#F6EEE3;color:#5A3A28!important;font-size:13.5px;font-weight:700;text-decoration:none!important;cursor:pointer}
 .hq-sh .bt svg{width:20px;height:20px;fill:#5A3A28}
 .hq-sh .vf{display:flex;gap:8px;margin-top:12px}
 .hq-sh .vf input{flex:1;min-width:0;min-height:44px;border:1px solid #EADFD0;border-radius:12px;padding:0 12px;font-size:14px;direction:ltr;text-align:left;background:#FBF7F1}
