@@ -1,0 +1,199 @@
+(function(){
+  var S='fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"';
+  var IC=[
+    '<svg viewBox="0 0 24 24" '+S+'><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6L12 3Z"/><path class="hq-acc" d="m8.8 12.2 2.2 2.2 4.4-4.6"/></svg>',
+    '<svg viewBox="0 0 24 24" '+S+'><path d="M4 5.5h16v10H9l-5 4v-14Z"/><path class="hq-acc" d="M8 9.5h8M8 12.5h5"/></svg>',
+    '<svg viewBox="0 0 24 24" '+S+'><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><path d="M6 8v8"/><path class="hq-acc" d="M11 6h9M11 12h9M11 18h6"/></svg>',
+    '<svg viewBox="0 0 24 24" '+S+'><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/><path class="hq-acc" d="m9 15 2 2 4-4"/></svg>'
+  ];
+  var ASK='<svg viewBox="0 0 24 24" '+S+'><path d="M4 5.5h16v10H9l-5 4v-14Z"/></svg>';
+  var WA='https://wa.me/966112479970';
+  function txt(el,t){if(el&&el.textContent.trim()!==t)el.textContent=t;}
+  function svc(root){var tw=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT),n,L=[];while(n=tw.nextNode()){var p=n.parentElement;if(!p||p.closest('script,style,.slate,[class*=description],.prose'))continue;var s=n.data;if(s.trim().length<45&&/منتج/.test(s))L.push(n);}L.forEach(function(n){n.data=n.data.replace(/المنتجات/g,'الخدمات').replace(/منتجات/g,'خدمات').replace(/المنتج/g,'الخدمة').replace(/منتج/g,'خدمة');});document.querySelectorAll('input[placeholder]').forEach(function(i){if(/منتج/.test(i.placeholder))i.placeholder=i.placeholder.replace(/المنتجات/g,'الخدمات').replace(/منتجات/g,'خدمات').replace(/منتج/g,'خدمة');});}
+  var _t;function watch(){if(!window.MutationObserver)return;new MutationObserver(function(){clearTimeout(_t);_t=setTimeout(function(){svc();try{hqR3();}catch(e){}try{hqHook();}catch(e){}try{if(window.hqR4)hqR4();if(window.hqFaqExtra)hqFaqExtra();}catch(e){}},250);}).observe(document.body,{childList:true,subtree:true});}
+  function hqDoors(){
+    if(location.pathname!=='/'||document.querySelector('.hq-doors'))return;
+    var sec=document.querySelector('main section');if(!sec)return;
+    var S2='fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
+    var GO='<span class="hq-door-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span>';
+    var A='<svg viewBox="0 0 24 24" '+S2+'><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 15.5h4"/><path d="m15.5 17.5 1.5 1.5 3-3.2" stroke-width="2"/></svg>';
+    var B='<svg viewBox="0 0 24 24" '+S2+'><path d="M12 3 5 6v5.5c0 4.3 3 7.9 7 9.5 4-1.6 7-5.2 7-9.5V6z"/><path d="M12 8v5M12 16h.01" stroke-width="2.2"/></svg>';
+    var d=document.createElement('div');d.className='hq-doors';
+    d.innerHTML='<a class="hq-door" href="/categories/1800938"><span class="hq-door-ic" aria-hidden="true">'+A+'</span><span class="hq-door-tx"><span class="hq-door-chip"></span><b>لك حق ما وصلك؟</b><small>حكم أو سند أو ورث معطل</small></span>'+GO+'</a><a class="hq-door hq-door-b" href="/categories/1800939"><span class="hq-door-ic" aria-hidden="true">'+B+'</span><span class="hq-door-tx"><span class="hq-door-chip"></span><b>عليك حق أو طلب تنفيذ؟</b><small>منع سفر أو حكم صدر عليك</small></span>'+GO+'</a>';
+    sec.parentNode.insertBefore(d,sec.nextSibling);
+  }
+  function hqAbout(){
+    if(location.pathname.indexOf('/pages/')!==0)return;
+    var h1=document.querySelector('main h1');
+    if(!h1||h1.textContent.trim()!=='من نحن')return;
+    var first=document.querySelector('main h3');
+    if(!first||first.closest('.hq-ab'))return;
+    var box=first.parentElement;
+    var IC={
+      who:'<svg viewBox="0 0 24 24" '+S+'><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.8-3.6 3.4-5.5 6.5-5.5 1.6 0 3 .5 4.1 1.4"/><circle class="hq-ab-acc" cx="18" cy="17" r="3"/><path class="hq-ab-acc" d="m16.8 17 .9.9 1.6-1.7"/></svg>',
+      file:'<svg viewBox="0 0 24 24" '+S+'><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path class="hq-ab-acc" d="m9 14 2 2 4-4.5"/></svg>',
+      time:'<svg viewBox="0 0 24 24" '+S+'><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path class="hq-ab-acc" d="M7 12h3M14 12h3"/></svg>',
+      seal:'<svg viewBox="0 0 24 24" '+S+'><circle cx="12" cy="10" r="6"/><circle class="hq-ab-acc" cx="12" cy="10" r="3"/><path d="m9 15.5-1.5 5.5 4.5-2 4.5 2-1.5-5.5"/></svg>',
+      shield:'<svg viewBox="0 0 24 24" '+S+'><path d="M12 3 5 6v5.5c0 4.3 3 7.9 7 9.5 4-1.6 7-5.2 7-9.5V6z"/><path class="hq-ab-acc" d="M9 12h6M12 9v6"/></svg>',
+      scale:'<svg viewBox="0 0 24 24" '+S+'><path d="M12 4v16M8 20h8M5 7h14"/><path class="hq-ab-acc" d="m5 7-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg>'
+    };
+    function pick(t){if(/يتولى/.test(t))return 'who';if(/يُرد|يرد|يقبل|يُقبل/.test(t))return 'file';if(/الدفع/.test(t))return 'time';if(/الإشراف|يشرف/.test(t))return 'seal';if(/التزام/.test(t))return 'shield';if(/محام/.test(t))return 'scale';return 'file';}
+    var wrap=document.createElement('div');wrap.className='hq-ab';
+    var cover=document.createElement('div');cover.className='hq-ab-cover';
+    cover.innerHTML='<span class="hq-ab-tag">ملف تعريفي</span>';
+    var kids=[].slice.call(box.children),cur=null,n=0;
+    kids.forEach(function(el){
+      if(el.tagName==='H3'){n++;var t=el.textContent.trim(),k=pick(t);cur=document.createElement('section');cur.className='hq-ab-card'+(k==='scale'?' hq-ab-law':'');cur.innerHTML='<span class="hq-ab-no">مرفق '+n+'</span><div class="hq-ab-ic" aria-hidden="true">'+IC[k]+'</div>';el.classList.add('hq-ab-h');cur.appendChild(el);wrap.appendChild(cur);if(k==='time')cur.classList.add('hq-ab-tl');}
+      else if(cur){cur.appendChild(el);}else{cover.appendChild(el);}
+    });
+    if(!n)return;
+    wrap.insertBefore(cover,wrap.firstChild);box.appendChild(wrap);
+    var law=wrap.querySelector('.hq-ab-law');
+    if(law){var as=law.querySelectorAll('a');if(as.length){var b=as[as.length-1];b.classList.add('hq-ab-btn');b.target='_blank';b.rel='noopener';}}
+    var cards=[].slice.call(wrap.querySelectorAll('.hq-ab-cover,.hq-ab-card'));
+    if(!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){cards.forEach(function(c){c.classList.add('hq-ab-in');});return;}
+    wrap.classList.add('hq-ab-js');
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('hq-ab-in');io.unobserve(e.target);}});},{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+    cards.forEach(function(c,i){c.style.transitionDelay=(i===0?0:80)+'ms';io.observe(c);});
+    setTimeout(function(){cards.forEach(function(c){c.classList.add('hq-ab-in');});},4000);
+  }
+  function hqFaq(){
+    var F={"تحصيل حقك":[{"q":"تضمنون إني أحصل حقي؟","a":"ما أحد يقدر يضمن إن المدين يسدد. اللي نلتزم فيه إن كل طلب نرفعه يكون مسبب ومعه قرائنه، ونبلغك على الواتساب بكل ما يصدر فيه."},{"q":"ليش فيه مبلغ مقدم ونسبة؟","a":"المقدم يبدأ فيه العمل من أول يوم، دراسة طلبك وصياغة الطلبات. والنسبة تكون من المبلغ اللي يتحصل فعلا، ونتفق عليها مكتوبة وتوقع عليها قبل البدء."},{"q":"المدين حاط أمواله باسم غيره، تقدرون توصلون لها؟","a":"هذا من أكثر اللي يمر علينا. نشوف القرائن اللي عندك ونحدد وش يُطلب فيها، وإذا احتاج الأمر دعوى مستقلة نبلغك قبل أي خطوة ويوصلك كود خصم 20% عليها."},{"q":"وش أرسل لكم بعد الدفع؟","a":"صك الحكم أو السند، وصور طلب التنفيذ وكل اللي صدر فيه، على واتساب 0112479970. والرسوم الحكومية إذا لزمت تكون خارج السعر."}],"رفع منع السفر":[{"q":"كم ياخذ لين ينرفع المنع؟","a":"القرار بيد الدائرة، وما نقدر نعطيك مدة ثابتة. اللي بيدنا إن الطلب يوصلها مكتمل ومسبب، ونتابعه لين يصدر القرار."},{"q":"وإذا رفضت الدائرة الطلب؟","a":"نتظلم على القرار، والتظلم داخل في نفس الخدمة وما تدفع عليه زيادة."},{"q":"الخدمة تسدد الدين أو تلغيه؟","a":"لا، الخدمة تخص رفع منع السفر ومنع التعامل المالي. والمنازعة في أصل الدين لها خدمة مستقلة، ويوصلك عليها كود خصم 20% لو احتجتها."},{"q":"وش أرسل لكم؟","a":"صور طلب التنفيذ وقرار المنع، وأي شي يبين الضرر اللي عليك. وأي رسوم حكومية إذا لزمت تكون خارج السعر."}],"إنهاء طلب التنفيذ":[{"q":"إذا أفصحت عن وضعي المالي يضرني؟","a":"اللي يعرض صاحبه للمساءلة هو الإفصاح الناقص أو غير الدقيق، عشان كذا نراجع وضعك معك قبل ما تفصح ونكمله معك بالشكل النظامي."},{"q":"وإذا رفضت الدائرة طلب الإنهاء؟","a":"نتظلم على القرار، والتظلم داخل في نفس الخدمة."},{"q":"عليّ أكثر من طلب تنفيذ؟","a":"السعر لطلب تنفيذ واحد، ويوصلك كود خصم 20% على الطلب الثاني تستخدمه خلال 30 يوم."},{"q":"وش أجهز؟","a":"صور طلب التنفيذ والتبليغ. ومعلوماتك المالية جهزها براحتك ونرتبها معك خطوة خطوة."}],"اعتراض على الحكم":[{"q":"المهلة قربت تخلص، تلحقون؟","a":"أرسل لنا صك الحكم وتاريخ استلامك له على الواتساب على طول، ونقول لك بصراحة إذا الوقت يكفي."},{"q":"تضمنون ينقلب الحكم؟","a":"ما أحد يملك يضمن حكم. اللي نلتزم فيه لائحة ترد على أسباب الحكم نفسها، كل سبب بالمادة والمستند اللي يرده."},{"q":"تترافعون عني في الاستئناف؟","a":"الخدمة تخص لائحة الاعتراض وتقديمها في المهلة. والترافع أمام محكمة الاستئناف إذا لزم يكون باتفاق مستقل، ويتولاه محامي مرخص متعاون معنا."},{"q":"الحكم نهائي، فيه شي ينسوى؟","a":"ندرس معك التماس إعادة النظر، وله أسباب محددة في النظام، ونصارحك إذا ما كانت متوفرة في حكمك."}],"مذكرة في قضيتك":[{"q":"جلستي قريبة مرة، تلحقون؟","a":"إذا باقي على جلستك أقل من يومين عمل، كلمنا على الواتساب قبل ما تشتري عشان نرتب الوقت."},{"q":"تحضرون الجلسة معي؟","a":"لا، الخدمة مذكرة وحدة جاهزة للرفع في ناجز، والحضور والترافع ما يدخل فيها. وإذا تبي أحد يتولى الجلسات عنك، خدمة نتولى قضيتك كاملة لين الحكم تناسبك."},{"q":"وإذا عندي ملاحظة على المذكرة؟","a":"نراجعها معك قبل الرفع، ولو عندك ملاحظة على الوقائع نعدلها لك مرة بدون مقابل."},{"q":"وش أرسل لكم؟","a":"صحيفة الدعوى ومذكرات الخصم وموعد الجلسة."}],"رفع دعوى لين أول جلسة":[{"q":"الخدمة تشمل الترافع لين الحكم؟","a":"لا، تقف عند أول جلسة. وإذا قررت تكمل قضيتك معنا لين الحكم، نخصم مبلغ رفع الدعوى كامل من سعر القضية الكاملة."},{"q":"رسوم الدعوى داخل السعر؟","a":"لا، أي رسوم إذا لزمت تكون خارج السعر."},{"q":"وإذا رد خصمي بمذكرة؟","a":"قبل أول جلسة نرسل لك وش المتوقع فيها، وإذا رد خصمك بمذكرة يوصلك كود خصم 20% على مذكرة في قضيتك."},{"q":"وش أرسل لكم؟","a":"العقد أو المستندات اللي يقوم عليها حقك، ومختصر الوقائع بكلامك."}],"قضيتك كاملة لين الحكم":[{"q":"مين المحامي اللي بيترافع؟","a":"محامي مرخص متخصص في نوع قضيتك نختاره لها، ويتواصل معك مباشرة فيما يحتاجه سير القضية."},{"q":"وش يعني 25% من المحكوم به؟","a":"إذا كانت قضيتك مطالبة مالية، فلنا مع السعر 25% من المبلغ المحكوم به، وتكون مكتوبة قبل البدء."},{"q":"لو احتاجت القضية أكثر من ثلاث جلسات؟","a":"الجلسات بعد الثالثة تكون باتفاق مستقل، وما نبدأ فيها إلا بموافقتك."},{"q":"جربت محامي قبل وما شفت شي، وش الفرق؟","a":"بعد كل جلسة يوصلك على الواتساب وين وصلت قضيتك، وإذا صدر الحكم يرسل لك المحامي رأي مكتوب مختصر فيه."}],"قسمة التركة":[{"q":"بعض الورثة رافضين، تنفع الدعوى؟","a":"قسمة الإجبار ما تتوقف على رضا كل الورثة ولا تجاوبهم."},{"q":"السعر لكل عقار؟","a":"السعر لتركة واحدة. وأي رسوم حكومية أو تكاليف تقييم إذا لزمت تكون خارج السعر."},{"q":"مين يترافع في الدعوى؟","a":"اللي يحتاج ترخيص يتولاه محامون مرخصون متعاونون معنا."},{"q":"وش أرسل لكم؟","a":"صك حصر الورثة وصكوك العقارات، وأي حكم أو طلب سابق في التركة."}],"دراسة أوراقك":[{"q":"الدراسة تشمل رفع الطلبات؟","a":"لا، تعطيك موضع التعطل والمسار الأقرب لوضعك. وإذا تولينا موضوعك خلال 30 يوم من تسليمها نخصم 990 ريال كامل من سعر الخدمة."},{"q":"كيف توصلني الدراسة؟","a":"مكتوبة، ولك سبعة أيام من تسليمها ترسل لنا أي سؤال عنها على الواتساب."},{"q":"وش أرسل لكم؟","a":"كل ما عندك من صكوك وطلبات وصور من ناجز، وردود الدائرة على طلباتك."}],"استشارة ثلث ساعة":[{"q":"الاستشارة اتصال ولا حضور؟","a":"اتصال مدته ثلث ساعة، ونحدد معك موعده في الفترة المسائية."},{"q":"مع مين بتكون؟","a":"مع المختص المتاح في نوع موضوعك، ويقرأ أوراقك قبل الموعد."},{"q":"وش الفرق بينها وبين دراسة الأوراق؟","a":"الاستشارة اتصال تطلع منه بموقفك وخياراتك. والدراسة توصلك مكتوبة فيها موضع التعطل وسببه، وتناسبك أكثر إذا عندك طلبات رجعت مرفوضة."},{"q":"لو قررت أكمل معكم؟","a":"إذا تعاقدت معنا على خدمة خلال ثلاثين يوم من الاستشارة، نخصم مبلغها من سعر الخدمة."}],"دليل المنفذ ضده":[{"q":"الدليل يغنيني عن خدمة؟","a":"الدليل يعرفك وش يلزمك ووش تتجنبه من أول ما يجيك التبليغ، لكنه توعوي عام وما يغني عن دراسة وضعك أنت."},{"q":"كيف يوصلني؟","a":"يوصلك إلكتروني بعد الدفع."},{"q":"وإذا وصلني فيه خلل؟","a":"إذا كان الملف معيب أو مخالف لوصفه، بلغنا خلال سبعة أيام ونستبدله أو نرد مبلغه."}],"حزمة طالب التنفيذ":[{"q":"الحزمة تغنيني عن خدمة التحصيل؟","a":"الحزمة تعرفك الطلبات اللي تقدم في التنفيذ وسبب كل طلب، لكنها توعوية عامة. وإذا تبي أحد يتولى الطلبات عنك، الحزمة توصلك كاملة ضمن خدمة تحصيل حقك."},{"q":"كيف توصلني؟","a":"توصلك إلكتروني بعد الدفع."},{"q":"وإذا وصلني فيها خلل؟","a":"إذا كان ملف معيب أو مخالف لوصفه، بلغنا خلال سبعة أيام ونستبدله أو نرد مبلغه."}]};
+    var h=document.querySelector('main h1');if(!h||!document.querySelector('[data-buy-now-form]')||document.querySelector('.hq-faq'))return;
+    var t=h.textContent.trim(),list=null;
+    Object.keys(F).forEach(function(k){if(!list&&t.indexOf(k)>-1)list=F[k];});
+    if(!list)return;
+    if(!document.getElementById('hq-faq-css')){var s=document.createElement('style');s.id='hq-faq-css';
+      s.textContent='.hq-faq{margin-top:18px;border-top:1px solid #EFE4D6;padding-top:14px}.hq-faq h2{font-size:18px;font-weight:700;color:#3A2618;margin:0 0 10px}.hq-faq details{background:#fff;border:1px solid #EFE4D6;border-radius:14px;margin-bottom:8px;overflow:hidden}.hq-faq summary{cursor:pointer;list-style:none;padding:14px 16px;font-size:16px;font-weight:700;color:#3A2618;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px}.hq-faq summary::-webkit-details-marker{display:none}.hq-faq summary:after{content:"+";font-size:22px;color:#C99A4E;transition:transform .3s}.hq-faq details[open] summary:after{transform:rotate(45deg)}.hq-faq details p{margin:0;padding:0 16px 14px;font-size:15px;line-height:1.9;color:#4A3A2E}';
+      document.head.appendChild(s);}
+    var box=document.createElement('div');box.className='hq-faq';
+    var html='<h2>أسئلة تتكرر علينا</h2>';
+    list.forEach(function(x){html+='<details><summary>'+x.q+'</summary><p>'+x.a+'</p></details>';});
+    box.innerHTML=html;
+    var anchor=document.querySelector('.hq-trust');
+    if(!anchor){var b=document.querySelector('[data-buy-now-form]');anchor=b&&b.parentElement;}
+    if(anchor&&anchor.parentElement)anchor.parentElement.insertBefore(box,anchor.nextSibling);
+  }
+  function hqCta(){
+    var s=document.querySelector('.section-call-to-action');if(!s||s.querySelector('.hq-cta'))return;
+    var h=s.querySelector('h2,h3'),a=s.querySelector('a.btn');if(!h||!a)return;
+    var p=s.querySelector('p');if(p)p.classList.add('hq-hide');
+    var SS='fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"';
+    var st=[['اختر الخدمة','اللي تناسب موضوعك وادفع من المتجر','<svg viewBox="0 0 24 24" '+SS+'><path d="M5 7h14l-1.5 11h-11z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>'],['أرسل أوراقك','على واتساب بعد الدفع مباشرة','<svg viewBox="0 0 24 24" '+SS+'><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 16.5h4"/></svg>'],['نبدأ العمل','ونبلغك بكل خطوة لين نخلص','<svg viewBox="0 0 24 24" '+SS+'><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.3 2.3 4.7-5"/></svg>']];
+    var w=document.createElement('div');w.className='hq-cta';
+    var html='<span class="hq-cta-chip">ثلاث خطوات بس</span><ol class="hq-cta-steps">';
+    st.forEach(function(x,i){html+='<li><span class="hq-cta-ic">'+x[2]+'<i>'+(i+1)+'</i></span><b>'+x[0]+'</b><small>'+x[1]+'</small></li>';});
+    w.innerHTML=html+'</ol>';
+    h.parentNode.insertBefore(w,h.nextSibling);
+    a.classList.add('hq-cta-btn');
+    if(!a.querySelector('svg'))a.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.1Z"/></svg>');
+  }
+  var HQ_CRED=['تحصيل حقك','حزمة طالب التنفيذ','قسمة التركة','رفع دعوى لين أول جلسة'];
+  var HQ_DEBT=['رفع منع السفر','إنهاء طلب التنفيذ','اعتراض على الحكم','دليل المنفذ ضده','مذكرة في قضيتك'];
+  function hqHas(t,L){for(var i=0;i<L.length;i++){if(t.indexOf(L[i])>-1)return true;}return false;}
+  function hqCatClean(){
+    var op=document.querySelector('[commandfor="filters-drawer"][command="show-modal"]');
+    if(!op)return;
+    var p=op.parentElement;
+    while(p&&p!==document.body&&!p.querySelector('[id^="select-button"]'))p=p.parentElement;
+    if(p&&p!==document.body&&p.tagName==='DIV'&&!p.querySelector('[data-product-card]'))p.classList.add('hq-r3-hide');
+  }
+  function hqRelated(){
+    var h=document.querySelector('main h1');if(!h||!document.querySelector('[data-buy-now-form]'))return;
+    var t=h.textContent,hide=null;
+    if(hqHas(t,HQ_CRED))hide=HQ_DEBT;else if(hqHas(t,HQ_DEBT))hide=HQ_CRED;
+    if(!hide)return;
+    [].slice.call(document.querySelectorAll('h2,h3')).forEach(function(x){
+      if(!/يعجبك|مشابه/.test(x.textContent))return;
+      var s=x;while(s&&s.tagName!=='SECTION')s=s.parentElement;if(!s)return;
+      var cards=s.querySelectorAll('[data-product-card]'),left=0;
+      [].forEach.call(cards,function(c){var n=c.querySelector('h3');if(n&&hqHas(n.textContent,hide))c.classList.add('hq-r3-hide');else left++;});
+      if(cards.length&&!left){if(s.querySelector('[data-buy-now-form]'))x.classList.add('hq-r3-hide');else s.classList.add('hq-r3-hide');}
+    });
+  }
+  function hqBuyOne(){
+    var buy=document.querySelector('[data-buy-now-form]');
+    if(buy){
+      var add=document.querySelector('[data-add-to-cart-form]');
+      if(add&&add.parentElement===buy.parentElement){add.classList.add('hq-r3-hide');buy.parentElement.classList.add('hq-buy-one');}
+      var st=document.querySelector('[data-sticky-cta-add-to-cart]');
+      if(st&&!st.dataset.hqBuy){
+        st.dataset.hqBuy='1';
+        var tw=document.createTreeWalker(st,NodeFilter.SHOW_TEXT),n;
+        while(n=tw.nextNode()){if(n.data.indexOf('أضف للسلة')>-1)n.data=n.data.replace('أضف للسلة','اشتري الآن');}
+        st.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();buy.click();},true);
+      }
+    }
+    [].forEach.call(document.querySelectorAll('[data-product-card] [data-add-to-cart]'),function(b){
+      if(b.dataset.hqMore)return;b.dataset.hqMore='1';
+      var c=b.closest('[data-product-card]'),l=c&&c.querySelector('a[href*="/products/"]');if(!l)return;
+      var a=document.createElement('a');a.href=l.getAttribute('href');a.className=b.className+' hq-more';a.textContent='اعرف التفاصيل';
+      b.parentElement.insertBefore(a,b);b.classList.add('hq-r3-hide');
+    });
+  }
+  function hqCrumbs(){
+    [].forEach.call(document.querySelectorAll('main a[href*="/categories/1796910"]'),function(a){
+      var li=a.closest('li');if(!li||li.classList.contains('hq-r3-hide'))return;
+      var sep=li.nextElementSibling;li.classList.add('hq-r3-hide');
+      if(sep&&!sep.textContent.trim())sep.classList.add('hq-r3-hide');
+    });
+  }
+  function hqSeoH1(){
+    if(location.pathname!=='/'||document.querySelector('h1'))return;
+    var h=document.createElement('h1');h.className='hq-sr';h.textContent='حقوقي: خدمات التنفيذ والدعاوى في السعودية';
+    var m=document.querySelector('main');if(m)m.insertBefore(h,m.firstChild);
+  }
+  function hqR3(){
+    [hqCatClean,hqRelated,hqBuyOne,hqCrumbs,hqSeoH1].forEach(function(f){try{f();}catch(e){}});
+  }
+  function hqHook(){var H={"حزمة طالب التنفيذ":"طلبك يرجع مرفوض لأن الدائرة ما تقبل طلب","دليل المنفذ ضده":"جاك تبليغ بطلب تنفيذ والمهلة تمشي، وأي تصرف غلط في أيامها الأولى","استشارة ثلث ساعة":"قبل ما تدفع على خدمة كاملة أو ترفع طلب جديد، اعرف","رفع منع السفر":"المنع ما ينفك بالانتظار، والدائرة تنظر في رفعه إذا جاها","تحصيل حقك":"صار لك شهور والمدين مرتاح، والدائرة ما تتخذ الإجراء على المدين إلا","دراسة أوراقك":"قبل ما ترفع طلب جديد يرجع لك مرفوض، اعرف وين","إنهاء طلب التنفيذ":"في النظام الجديد للدائرة إنهاء الطلب إذا","قسمة التركة":"قسمة الإجبار ما تتوقف على","اعتراض على الحكم":"المهلة تمشي، والاعتراض اللي ما يرد على","مذكرة في قضيتك":"مذكرة الخصم إذا ما انرد عليها بتكييف نظامي صحيح من مختص بنوع قضيتك تكون احتمالية","رفع دعوى لين أول جلسة":"الصحيفة أول ما يقرأه القاضي، وأي خلل في تكييفها","قضيتك كاملة":"ما تشيل همها جلسة ورا جلسة"};[].forEach.call(document.querySelectorAll('[data-product-card]'),function(c){var p=c.querySelector('p.text-muted'),h=c.querySelector('h3');if(!p||!h||p.dataset.hqHook)return;var t=h.textContent,k=null;for(var x in H){if(t.indexOf(x)>-1){k=x;break;}}if(!k)return;p.dataset.hqHook='1';p.textContent=H[k]+' ...';});}
+  function init(){
+    try{hqHook();}catch(e){}
+    /*hq-r4-loader*/(function(){if(document.getElementById('hq-r4-css'))return;var B='https://cdn.jsdelivr.net/gh/abdulrhmanalharbi11/hoqoqi-assets@1667fc6/assets/';var l=document.createElement('link');l.id='hq-r4-css';l.rel='stylesheet';l.href=B+'r4.css';document.head.appendChild(l);var s=document.createElement('script');s.src=B+'r4.js';s.onload=function(){try{hqR4();}catch(e){}setTimeout(function(){try{hqFaqExtra();}catch(e){}},400);};document.head.appendChild(s);})();
+    try{hqR3();}catch(e){}
+    try{hqCta();}catch(e){}
+    setTimeout(function(){try{hqFaq();}catch(e){}},0);
+    try{hqAbout();hqDoors();}catch(e){}
+    svc();watch();
+    document.querySelectorAll('img[src*="a194870d-a223"]').forEach(function(i){i.removeAttribute('srcset');i.src='https://img.zid.store/img/w=424,q=90,f=auto/https://media.zid.store/a34ff86a-fdc9-4d60-8479-544e73a22e64/2c9e3b69-a25b-41ca-823b-5fe477af7269.png';i.style.opacity='1';});
+    if(!document.querySelector('.hq-wa')){
+      var a=document.createElement('a');
+      a.className='hq-wa';a.href=WA;a.target='_blank';a.rel='noopener';
+      a.setAttribute('aria-label','تواصل معنا على واتساب');
+      a.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.1Z"/></svg><span>واتساب</span>';
+      document.body.appendChild(a);
+    }
+    document.querySelectorAll('h1,h2,p,span').forEach(function(e){
+      if(e.children.length)return;var t=e.textContent.trim();
+      if(t==='اكتشف تصنيفاتنا')txt(e,'وش موضوعك؟');
+      else if(t.indexOf('تصفح مجموعتنا الكاملة')===0)txt(e,'اختر الأقرب لوضعك، وإذا احترت ابدأ باستشارة ثلث ساعة');
+      else if(t==='تسوق حسب التصنيفات'||t==='تسوق حسب التصنيف')txt(e,'اختر الأقرب لوضعك');
+      else if(t==='جميع التصنيفات')txt(e,'كل الخدمات');
+    });
+    if(document.title.indexOf('تسوق حسب التصنيف')===0)document.title='خدماتنا | حقوقي';
+    var f=[].slice.call(document.querySelectorAll('h3')).find(function(h){return h.textContent.indexOf('بالشراكة')>-1});
+    if(f){var grid=f.parentElement.parentElement.parentElement;
+      [].slice.call(grid.children).forEach(function(it,i){if(!it.querySelector('.hq-ic')&&IC[i]){var d=document.createElement('div');d.className='hq-ic';d.setAttribute('aria-hidden','true');d.innerHTML=IC[i];it.insertBefore(d,it.firstChild);}});}
+    var buy=document.querySelector('[data-buy-now-form]');
+    if(buy){
+      document.querySelectorAll('main *').forEach(function(e){var s=e.textContent.trim();if(/^SKU/.test(s)&&s.length<45)e.classList.add('hq-hide');});
+      var q=document.querySelector('main input[type=number]');
+      if(q){var p=q;for(var k=0;k<4&&p.parentElement&&!p.parentElement.querySelector('[data-buy-now-form]');k++)p=p.parentElement;if(!p.querySelector('[data-buy-now-form]'))p.classList.add('hq-hide');}
+      var row=buy.parentElement;
+      if(!document.querySelector('.hq-trust')){var tr=document.createElement('div');tr.className='hq-trust';
+        tr.innerHTML='<div>'+IC[2]+'<span>بعد الدفع نتواصل معك على الواتساب ونبدأ</span></div><div>'+ASK+'<span>عندك سؤال قبل تشتري؟ <a href="'+WA+'" target="_blank" rel="noopener">اسألنا واتساب</a></span></div>';
+        row.parentElement.insertBefore(tr,row.nextSibling);}
+    }
+    if(!('IntersectionObserver' in window))return;
+    var els=document.querySelectorAll('[data-product-card], .section-products h2, main section h3, a[href*="/categories/"].group, .hq-ic');
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.classList.add('hq-in');io.unobserve(t);setTimeout(function(){t.classList.remove('hq-reveal','hq-in');t.style.transitionDelay='';},1300);}})},{threshold:.12});
+    els.forEach(function(el,i){el.classList.add('hq-reveal');el.style.transitionDelay=((i%4)*110)+'ms';io.observe(el);});
+    /*hq-failsafe*/setTimeout(function(){els.forEach(function(el){el.classList.remove('hq-reveal','hq-in');el.style.transitionDelay='';});},2500);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+/*hq-blog-ux*/(function(){var b='https://cdn.jsdelivr.net/gh/abdulrhmanalharbi11/hoqoqi-assets@825feed/assets/';var l=document.createElement('link');l.rel='stylesheet';l.href=b+'blog.css';document.head.appendChild(l);var src=null,last='';fetch(b+'blog.js').then(function(r){return r.text()}).then(function(t){src=t;});setInterval(function(){if(!src)return;if(location.href!==last){last=location.href;var o=document.getElementById('hq-bl');if(o)o.remove();var m=document.querySelector('.hq-bl-more');if(m)m.remove();}if(/^\/blogs\/?$/.test(location.pathname)&&!document.getElementById('hq-bl')){try{(0,eval)(src)}catch(e){}}},700);})();
+/*hq-home-search*/(function(){var b='https://cdn.jsdelivr.net/gh/abdulrhmanalharbi11/hoqoqi-assets@9ddd1d0/assets/';var src=null,last='';fetch(b+'home-search.js').then(function(r){return r.text()}).then(function(t){src=t;});setInterval(function(){if(!src)return;if(location.href!==last){last=location.href;var o=document.getElementById('hq-hs');if(o&&location.pathname!=='/')o.remove();}if(location.pathname==='/'&&!document.getElementById('hq-hs')){try{(0,eval)(src)}catch(e){}}},700);})();
+/*hq-prod-fix*/(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/abdulrhmanalharbi11/hoqoqi-assets@3be924a/assets/prod-fix.js';document.head.appendChild(s);})();
+/*hq-store*/(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/abdulrhmanalharbi11/hoqoqi-assets@7ca4e89/assets/hq-store.js';document.head.appendChild(s);})();
+/*hq-clarity*/(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zne4nz0r5m");
