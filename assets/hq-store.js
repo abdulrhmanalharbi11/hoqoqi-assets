@@ -94,19 +94,14 @@ main .section-benefits svg{width:24px!important;height:24px!important;stroke:#5A
 @media(max-width:760px){#hq-pb .g{grid-template-columns:minmax(0,1fr)}.product-gallery img{height:auto!important;aspect-ratio:1/1;object-fit:cover!important}nav[aria-label*='breadcrumb'] li:last-child,nav[aria-label*='Breadcrumb'] li:last-child,[class*='breadcrumb'] li:last-child{display:none}}
 
 /* v4: skeptics + share */
-#hq-mx .lead{font-size:15px;line-height:1.9;color:#2E1C11;background:#FFF4E2;border-right:3px solid #B8862F;border-radius:12px;padding:12px 14px;margin:6px 0 14px}
-#hq-mx ol.fl{list-style:none;margin:0 0 12px;padding:0;counter-reset:f}
-#hq-mx ol.fl li{counter-increment:f;position:relative;padding:0 44px 12px 0}
-#hq-mx ol.fl li:before{content:counter(f);position:absolute;right:0;top:0;width:30px;height:30px;border-radius:50%;background:#5A3A28;color:#F2D7A6;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
-#hq-mx ol.fl li:not(:last-child):after{content:'';position:absolute;right:14px;top:32px;bottom:2px;width:2px;background:#E4D3BC}
-#hq-mx ol.fl b{display:block;font-size:15.5px;color:#5A3A28;line-height:1.7}
+#hq-mx .bx{background:#fff;border:1px solid #EADFD0;border-radius:16px;padding:16px 14px 6px}
+#hq-mx ol.fl{list-style:none;margin:0;padding:0;counter-reset:f}
+#hq-mx ol.fl li{counter-increment:f;position:relative;padding:0 40px 14px 0}
+#hq-mx ol.fl li:before{content:counter(f);position:absolute;right:0;top:2px;width:28px;height:28px;border-radius:50%;background:#5A3A28;color:#F2D7A6;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+#hq-mx ol.fl b{display:block;font-size:15px;color:#5A3A28;line-height:1.7}
 #hq-mx ol.fl span{display:block;font-size:14px;color:#6E5644;line-height:1.8}
-#hq-mx .lk{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-#hq-mx .lk a{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:99px;background:#5A3A28;color:#F2D7A6!important;font-size:13.5px;font-weight:700;text-decoration:none!important}
-#hq-mx .q{display:block;background:#F2E9DC;border-radius:14px 14px 14px 4px;padding:9px 13px;font-size:14px;color:#5A3A28;font-weight:700;margin-bottom:8px;width:fit-content;max-width:100%}
-#hq-mx .it{background:#fff;border:1px solid #EADFD0;border-radius:16px;padding:14px;margin-bottom:12px}
-#hq-mx .it p{margin:0 0 8px;font-size:14.5px;line-height:1.85;color:#2E1C11}
-#hq-mx .it a{display:inline-flex;align-items:center;min-height:40px;font-size:14px;font-weight:700;color:#A8742F!important;text-decoration:none!important}
+#hq-mx .lk{display:flex;gap:8px;border-top:1px solid #F0E6D8;padding:10px 0 8px}
+#hq-mx .lk a{flex:1;display:flex;align-items:center;justify-content:center;min-height:42px;border-radius:12px;background:#FFF4E2;color:#A8742F!important;font-size:13.5px;font-weight:700;text-decoration:none!important}
 .hq-sh{margin:12px 0;background:#fff;border:1px solid #EADFD0;border-radius:16px;padding:14px}
 .hq-sh b{display:block;font-size:15px;color:#5A3A28;margin-bottom:2px}
 .hq-sh small{display:block;font-size:13.5px;color:#6E5644;line-height:1.7;margin-bottom:10px}
@@ -161,7 +156,7 @@ function home(){
  pb.className='hq-sec';pb.innerHTML='<div class="in"><h2>مشاكل نسمعها كل يوم</h2><p class="s">اختر اللي يشبه وضعك</p><div class="g">'+CARDS.map(function(c){return '<a class="c '+(c[4]||'')+'" href="'+c[2]+'">'+ic(c[5])+'<span class="x"><b>'+c[0]+'</b><span>'+c[1]+'</span></span><em>‹</em></a>'}).join('')+'</div></div>';
  var tp=document.createElement('section');tp.id='hq-tip';tp.className='hq-sec';tp.innerHTML='<div class="in"><h2>ثلاث معلومات تنفعك حتى لو ما اشتريت شي</h2><p class="s">أكثر أخطاء نشوفها في طلبات التنفيذ</p><ol><li>خانة السبب في ناجز قصيرة. اكتب فيها الطلب، والمادة اللي يقوم عليها، والقرينة، في سطرين. والتفاصيل حطها في خطاب ترفقه.</li><li>الطلب العام بدون قرينة غالباً يرجع. كل طلب يحتاج سبب نظامي وإثبات معه.</li><li>إذا صدر قرار تشوفه غلط، مهلة التظلم عشرة أيام عمل من صدوره. لا تنتظر.</li></ol></div>';
  var st=document.createElement('section');st.id='hq-st';st.className='hq-sec';st.innerHTML='<div class="in"><h2>وين وصل طلبك؟</h2><p class="s">اضغط على اللي يشبه وضعك الحين، ويفتح لك دليله</p><ol>'+STG.map(function(x,i){return '<li><a class="st" href="'+P+x[2]+'"><span class="n">'+(i+1)+'</span><span class="bx"><span class="x"><b>'+x[0]+'</b><span>'+x[1]+'</span></span><em>الدليل ‹</em></span></a></li>'}).join('')+'</ol></div>';
- var mxs=document.createElement('section');mxs.id='hq-mx';mxs.className='hq-sec';mxs.innerHTML='<div class="in"><h2>قالوا لك ما عاد فيه سجن؟</h2><p class="lead">اللي انتهى هو الحبس لمجرد عدم السداد. والنظام الجديد جعل تعطيل التنفيذ جريمة، عقوبتها سجن لحد ثلاث سنوات أو غرامة لحد مليون ريال.</p><ol class="fl"><li><b>لازم يفصح حتى لو ما عنده يسدد</b><span>عن كل أمواله، خلال خمسة أيام عمل من تبليغه.</span></li><li><b>ما أفصح، أو أفصح وأغفل شي؟</b><span>هذي جريمة مستقلة عن الدين، وتطلب إحالته.</span></li><li><b>تقدر تشوف وش كتب</b><span>تطلب الاطلاع على إفصاحه وعلى ما عند المحكمة من بيانات أمواله، وتقابله بالمستندات اللي عندك.</span></li></ol><div class="lk"><a href="'+P+'دليل-الإفصاح-في-التنفيذ">كيف تطلب الإفصاح وتقابله ←</a><a href="'+P+'الإحالة-الجزائية-في-التنفيذ">كيف تبني طلب الإحالة ←</a></div><div class="it"><span class="q">«كل طلب أرفعه ينرفض»</span><p>أغلب الرفض اللي نشوفه سببه طلب عام بدون سبب نظامي وقرينة. والرفض نفسه له تظلم في مهلة محددة.</p><a href="'+P+'رفض-الطلب-والتظلم">دليل رفض الطلب والتظلم ←</a></div></div>';
+ var mxs=document.createElement('section');mxs.id='hq-mx';mxs.className='hq-sec';mxs.innerHTML='<div class="in"><h2>قالوا لك ما عاد فيه سجن؟</h2><p class="s">الحبس لمجرد عدم السداد انتهى، وهذا اللي صار مكانه</p><div class="bx"><ol class="fl"><li><b>لازم يفصح عن كل أمواله، حتى لو ما عنده يسدد</b><span>خلال خمسة أيام عمل من تبليغه.</span></li><li><b>إذا ما أفصح، أو تعمّد ما يذكر شي من أمواله</b><span>مثل سجل تجاري، أو فلوس له عند غيره، أو حقوق مو مسجلة باسمه. هذي جريمة عقوبتها سجن لحد ثلاث سنوات أو غرامة لحد مليون ريال.</span></li><li><b>وتقدر تشوف وش كتب</b><span>تطلب الاطلاع على إفصاحه وعلى ما عند المحكمة من بيانات أمواله، وتقابله بالمستندات اللي عندك.</span></li></ol><div class="lk"><a href="'+P+'دليل-الإفصاح-في-التنفيذ">دليل الإفصاح ‹</a><a href="'+P+'الإحالة-الجزائية-في-التنفيذ">دليل الإحالة الجزائية ‹</a></div></div></div>';
  var wo=document.createElement('section');wo.id='hq-who';wo.className='hq-sec';wo.innerHTML='<div class="in">حقوقي بالشراكة مع أعز للاستشارات، وما يحتاج ترخيص يتولاه محامون مرخّصون متعاونون معنا.<br>سؤال عن دليل قبل الشراء؟<br><a href="https://wa.me/966112479970">اسألنا على واتساب</a></div>';
  var bd=document.createElement('section');bd.id='hq-bd';bd.className='hq-sec';
  bd.innerHTML='<div class="in"><a href="'+BUNDLE+'">'+ic('bd')+'<div class="x"><b>موضوعك فيه أكثر من خطوة؟</b><span>عشرة أدلة مرتبة على خطوات طلب التنفيذ، من رفعه لين التظلم</span></div><i>‹</i></a></div>';
