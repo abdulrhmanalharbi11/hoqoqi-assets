@@ -102,6 +102,14 @@ main .section-benefits svg{width:24px!important;height:24px!important;stroke:#5A
 #hq-mx ol.fl span{display:block;font-size:14px;color:#6E5644;line-height:1.8}
 #hq-mx .lk{display:flex;gap:8px;border-top:1px solid #F0E6D8;padding:10px 0 8px}
 #hq-mx .lk a{flex:1;display:flex;align-items:center;justify-content:center;min-height:42px;border-radius:12px;background:#FFF4E2;color:#A8742F!important;font-size:13.5px;font-weight:700;text-decoration:none!important}
+.hq-pvw{margin:12px 0;background:#fff;border:1px solid #EADFD0;border-radius:16px;padding:14px}
+.hq-pvw>b{display:block;font-size:15px;color:#5A3A28;margin-bottom:8px}
+.hq-pvw img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid #F0E6D8}
+.hq-pvw .tk{display:flex;align-items:center;gap:10px;margin-top:12px;min-height:52px;padding:8px 12px;border-radius:12px;background:#F6EEE3;text-decoration:none!important;color:#2E1C11!important}
+.hq-pvw .tk svg{flex:0 0 26px;height:26px;fill:#2E1C11}
+.hq-pvw .tk span{flex:1;font-size:14px;font-weight:700;line-height:1.5}
+.hq-pvw .tk small{display:block;font-size:13px;font-weight:400;color:#6E5644}
+.hq-pvw .tk em{font-style:normal;font-size:13.5px;font-weight:700;color:#A8742F}
 .hq-sh{margin:12px 0;background:#fff;border:1px solid #EADFD0;border-radius:16px;padding:14px}
 .hq-sh b{display:block;font-size:15px;color:#5A3A28;margin-bottom:2px}
 .hq-sh small{display:block;font-size:13.5px;color:#6E5644;line-height:1.7;margin-bottom:10px}
@@ -237,6 +245,13 @@ function verifyX(d,t){var i=d.querySelector('.vf input'),er=d.querySelector('.er
  function fail(msg){if(done)return;done=true;b.textContent='تحقق';er.textContent=msg;}
  window[cb]=function(r){if(done)return;var h=(r&&r.html||'');if(/ناجز خطوة خطوة|hqoqi|حقوقي|تبليغ تنفيذ/.test(h)){done=true;b.textContent='تم';var c=d.querySelector('.cd');c.querySelector('code').textContent=atob('U0hBUkUyMA==');c.classList.add('on');d.querySelector('.vf').style.display='none';}else fail('لقينا التغريدة، بس ما فيها رابط الدليل أو نصه.');};
  var sc=document.createElement('script');sc.src='https://publish.twitter.com/oembed?omit_script=1&callback='+cb+'&url='+encodeURIComponent('https://x.com/'+m[1]+'/status/'+m[2]);sc.onerror=function(){fail('ما لقينا التغريدة. تأكد إنها منشورة وإن حسابك عام.');};document.head.appendChild(sc);setTimeout(function(){fail('ما قدرنا نتحقق الحين، جرب بعد شوي.');},9000);}
+
+var GN={'رفع-طلب-التنفيذ-والتبليغ':'01','دليل-الإفصاح-في-التنفيذ':'02','تتبع-الأموال-والاستجواب':'03','الحجز-وتحويل-المبالغ':'04','منع-السفر-والغرامة-والحبس':'05','الإحالة-الجزائية-في-التنفيذ':'06','إبطال-تصرفات-المدين':'07','التنفيذ-على-الشركات-والشركاء':'08','بيع-المركبة-والعقار-المحجوز':'09','رفض-الطلب-والتظلم':'10'};
+var TV={a:['7711806243949546759','أكثر من 660 ألف مشاهدة'],b:['7712184207828831506','أكثر من 210 ألف مشاهدة'],c:['7711085112837950721','أكثر من 140 ألف مشاهدة']};
+function proof(m,s,anchor){if(m.querySelector('.hq-pvw'))return;var n=GN[s]||(s.indexOf('المنفذ-ضده')>-1?'11':(s.indexOf('حزمة')>-1?'03':null));if(!n)return;
+ var v=(n=='02'||n=='03')?TV.b:((n=='05'||n=='11')?TV.c:TV.a);
+ var d=document.createElement('div');d.className='hq-pvw';d.innerHTML='<b>صفحة من داخل الدليل</b><img loading="lazy" alt="صفحة من الدليل" src="https://raw.githubusercontent.com/abdulrhmanalharbi11/hoqoqi-assets/main/pvw/'+n+'.jpg"><a class="tk" href="https://www.tiktok.com/@myrights_law/video/'+v[0]+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.6V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg><span>شرحنا جزء من هالموضوع في تيك توك<small>'+v[1]+'</small></span><em>شاهد ←</em></a>';
+ anchor.before(d);}
 function shareBox(m,s,buy){if(m.querySelector('.hq-sh'))return;var lab=[...m.querySelectorAll('span,p,div')].filter(function(e){return !e.children.length&&/مشاركة الخدمة/.test(e.textContent)})[0];var row=lab&&lab.parentElement;
  var t=((m.querySelector('h1')||{}).innerText||document.title).trim();var u=location.origin+location.pathname;
  var line=s.indexOf('المنفذ-ضده')>-1?'دليل للي جاه تبليغ تنفيذ: وش يلزمه في أول أيام، وكيف يفصح بدون ما يضر نفسه.':'يشرح وش تكتب في ناجز خطوة خطوة، بصور من ناجز والمادة اللي يقوم عليها كل طلب.';
@@ -247,7 +262,7 @@ function shareBox(m,s,buy){if(m.querySelector('.hq-sh'))return;var lab=[...m.que
   if(cp){try{navigator.clipboard.writeText(atob('U0hBUkUyMA=='));cp.textContent='انتسخ';}catch(x){}return;}
   if(vb){verifyX(d,t);return;}
   if(a&&a.dataset.k=='ln'){ev.preventDefault();try{navigator.clipboard.writeText(t+'\n'+u);a.lastChild.textContent='انتسخ';}catch(x){}}});
- if(row){row.style.display='none';row.after(d);}else (buy.closest('form')||buy.parentNode).after(d);}
+ if(row){row.style.display='none';row.after(d);}else (buy.closest('form')||buy.parentNode).after(d);proof(m,s,d);}
 function run(){try{hsFix();waFix();drawer();nav();hidePaused();if(/^\/?$/.test(location.pathname))home();product();}catch(e){}}
 setInterval(run,800);document.addEventListener('click',function(){setTimeout(drawer,60);setTimeout(drawer,400);},true);run();
 })();
