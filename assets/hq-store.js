@@ -94,6 +94,15 @@ main .section-benefits svg{width:24px!important;height:24px!important;stroke:#5A
 @media(max-width:760px){#hq-pb .g{grid-template-columns:minmax(0,1fr)}.product-gallery img{height:auto!important;aspect-ratio:1/1;object-fit:cover!important}nav[aria-label*='breadcrumb'] li:last-child,nav[aria-label*='Breadcrumb'] li:last-child,[class*='breadcrumb'] li:last-child{display:none}}
 
 /* v4: skeptics + share */
+#hq-mx .lead{font-size:15px;line-height:1.9;color:#2E1C11;background:#FFF4E2;border-right:3px solid #B8862F;border-radius:12px;padding:12px 14px;margin:6px 0 14px}
+#hq-mx ol.fl{list-style:none;margin:0 0 12px;padding:0;counter-reset:f}
+#hq-mx ol.fl li{counter-increment:f;position:relative;padding:0 44px 12px 0}
+#hq-mx ol.fl li:before{content:counter(f);position:absolute;right:0;top:0;width:30px;height:30px;border-radius:50%;background:#5A3A28;color:#F2D7A6;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+#hq-mx ol.fl li:not(:last-child):after{content:'';position:absolute;right:14px;top:32px;bottom:2px;width:2px;background:#E4D3BC}
+#hq-mx ol.fl b{display:block;font-size:15.5px;color:#5A3A28;line-height:1.7}
+#hq-mx ol.fl span{display:block;font-size:14px;color:#6E5644;line-height:1.8}
+#hq-mx .lk{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+#hq-mx .lk a{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:99px;background:#5A3A28;color:#F2D7A6!important;font-size:13.5px;font-weight:700;text-decoration:none!important}
 #hq-mx .q{display:block;background:#F2E9DC;border-radius:14px 14px 14px 4px;padding:9px 13px;font-size:14px;color:#5A3A28;font-weight:700;margin-bottom:8px;width:fit-content;max-width:100%}
 #hq-mx .it{background:#fff;border:1px solid #EADFD0;border-radius:16px;padding:14px;margin-bottom:12px}
 #hq-mx .it p{margin:0 0 8px;font-size:14.5px;line-height:1.85;color:#2E1C11}
@@ -104,6 +113,10 @@ main .section-benefits svg{width:24px!important;height:24px!important;stroke:#5A
 .hq-sh .bt{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .hq-sh .bt a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:58px;border-radius:12px;background:#F6EEE3;color:#5A3A28!important;font-size:12.5px;font-weight:700;text-decoration:none!important;cursor:pointer}
 .hq-sh .bt svg{width:20px;height:20px;fill:#5A3A28}
+.hq-sh .vf{display:flex;gap:8px;margin-top:12px}
+.hq-sh .vf input{flex:1;min-width:0;min-height:44px;border:1px solid #EADFD0;border-radius:12px;padding:0 12px;font-size:14px;direction:ltr;text-align:left;background:#FBF7F1}
+.hq-sh .vf button{min-height:44px;border:0;border-radius:12px;background:#5A3A28;color:#F2D7A6;font-size:14px;font-weight:700;padding:0 16px;cursor:pointer}
+.hq-sh .er{font-size:13px;color:#A33;margin-top:6px;line-height:1.7}
 .hq-sh .cd{display:none;margin-top:10px;background:#F3FAF5;border:1px dashed #2E7D4F;border-radius:12px;padding:10px 12px;font-size:14px;color:#1F5E3A;line-height:1.8}
 .hq-sh .cd.on{display:block}
 .hq-sh .cd code{font-family:inherit;font-weight:700;font-size:16px;letter-spacing:1px;background:#fff;border-radius:8px;padding:2px 10px;margin:0 4px}
@@ -138,7 +151,6 @@ var CARDS=[
 ['علي إيقاف خدمات من سنين','متى ينرفع، وكيف تحمي نفسك وأنت تفصح',DEBTOR,'وش يلزمك ووش يحميك','','ban'],
 ['كيف أعرف إذا عنده سجلات تجارية أو شركات، وأطلع شهادة السجل؟','نعطيك الطريقة النظامية اللي نمشي فيها، وجربناها ونفعت',CONSULT,'نشرحها لك في استشارة','cs','cr']];
 var STG=[["تبي ترفع طلب التنفيذ","وش يخلي ورقتك سند تنفيذي، وأكثر أسباب الرفض","رفع-طلب-التنفيذ-والتبليغ"],["بلّغته وما أفصح عن أمواله","كيف تلزمه يفصح، ومتى تلزم غيره","دليل-الإفصاح-في-التنفيذ"],["تحس إنه مخبّي أمواله","وش يعتبر قرينة، وكيف تطلب استجوابه","تتبع-الأموال-والاستجواب"],["طلعت له أموال أو راتب","وش يجوز حجزه، وكيف يتحول المبلغ لك","الحجز-وتحويل-المبالغ"],["مضت المدة وما سدد","منع السفر والغرامة اليومية: متى تصدر","منع-السفر-والغرامة-والحبس"],["انرفض طلبك","كيف تقرأ السبب، ووش تكتب في التظلم","رفض-الطلب-والتظلم"]];
-var MX=[["ما عاد فيه سجن، يعني ما عليه شي","صحيح إن المدين ما يُحبس لأنه عجز عن السداد. التنفيذ صار على ماله: حجز، وإفصاح إلزامي، ومنع سفر بطلبك وبشروطه.","الحجز-وتحويل-المبالغ","دليل الحجز وتحويل المبالغ"],["يخبّي أمواله ويعيش عادي","إخفاء الأموال أو الإفصاح المضلل صار جريمة في النظام الجديد، ولها طلب إحالة.","الإحالة-الجزائية-في-التنفيذ","دليل الإحالة الجزائية"],["كل طلب أرفعه ينرفض","أغلب الرفض اللي نشوفه سببه طلب عام بدون سبب نظامي وقرينة. والرفض نفسه له تظلم في مهلة محددة.","رفض-الطلب-والتظلم","دليل رفض الطلب والتظلم"]];
 function home(){
  var m=document.querySelector('main');if(!m||document.getElementById('hq-hero'))return !!document.getElementById('hq-hero');
  var kids=[...m.children];if(kids.length<5)return false;
@@ -149,7 +161,7 @@ function home(){
  pb.className='hq-sec';pb.innerHTML='<div class="in"><h2>مشاكل نسمعها كل يوم</h2><p class="s">اختر اللي يشبه وضعك</p><div class="g">'+CARDS.map(function(c){return '<a class="c '+(c[4]||'')+'" href="'+c[2]+'">'+ic(c[5])+'<span class="x"><b>'+c[0]+'</b><span>'+c[1]+'</span></span><em>‹</em></a>'}).join('')+'</div></div>';
  var tp=document.createElement('section');tp.id='hq-tip';tp.className='hq-sec';tp.innerHTML='<div class="in"><h2>ثلاث معلومات تنفعك حتى لو ما اشتريت شي</h2><p class="s">أكثر أخطاء نشوفها في طلبات التنفيذ</p><ol><li>خانة السبب في ناجز قصيرة. اكتب فيها الطلب، والمادة اللي يقوم عليها، والقرينة، في سطرين. والتفاصيل حطها في خطاب ترفقه.</li><li>الطلب العام بدون قرينة غالباً يرجع. كل طلب يحتاج سبب نظامي وإثبات معه.</li><li>إذا صدر قرار تشوفه غلط، مهلة التظلم عشرة أيام عمل من صدوره. لا تنتظر.</li></ol></div>';
  var st=document.createElement('section');st.id='hq-st';st.className='hq-sec';st.innerHTML='<div class="in"><h2>وين وصل طلبك؟</h2><p class="s">اضغط على اللي يشبه وضعك الحين، ويفتح لك دليله</p><ol>'+STG.map(function(x,i){return '<li><a class="st" href="'+P+x[2]+'"><span class="n">'+(i+1)+'</span><span class="bx"><span class="x"><b>'+x[0]+'</b><span>'+x[1]+'</span></span><em>الدليل ‹</em></span></a></li>'}).join('')+'</ol></div>';
- var mxs=document.createElement('section');mxs.id='hq-mx';mxs.className='hq-sec';mxs.innerHTML='<div class="in"><h2>تقول النظام الجديد ما منه فايدة؟</h2><p class="s">أكثر كلام يوصلنا في التعليقات، وهذا اللي تغيّر فعلاً</p>'+MX.map(function(x){return '<div class="it"><span class="q">«'+x[0]+'»</span><p>'+x[1]+'</p><a href="'+P+x[2]+'">'+x[3]+' ←</a></div>'}).join('')+'</div>';
+ var mxs=document.createElement('section');mxs.id='hq-mx';mxs.className='hq-sec';mxs.innerHTML='<div class="in"><h2>قالوا لك ما عاد فيه سجن؟</h2><p class="lead">اللي انتهى هو الحبس لمجرد عدم السداد. والنظام الجديد جعل تعطيل التنفيذ جريمة، عقوبتها سجن لحد ثلاث سنوات أو غرامة لحد مليون ريال.</p><ol class="fl"><li><b>لازم يفصح حتى لو ما عنده يسدد</b><span>عن كل أمواله، خلال خمسة أيام عمل من تبليغه.</span></li><li><b>ما أفصح، أو أفصح وأغفل شي؟</b><span>هذي جريمة مستقلة عن الدين، وتطلب إحالته.</span></li><li><b>تقدر تشوف وش كتب</b><span>تطلب الاطلاع على إفصاحه وعلى ما عند المحكمة من بيانات أمواله، وتقابله بالمستندات اللي عندك.</span></li></ol><div class="lk"><a href="'+P+'دليل-الإفصاح-في-التنفيذ">كيف تطلب الإفصاح وتقابله ←</a><a href="'+P+'الإحالة-الجزائية-في-التنفيذ">كيف تبني طلب الإحالة ←</a></div><div class="it"><span class="q">«كل طلب أرفعه ينرفض»</span><p>أغلب الرفض اللي نشوفه سببه طلب عام بدون سبب نظامي وقرينة. والرفض نفسه له تظلم في مهلة محددة.</p><a href="'+P+'رفض-الطلب-والتظلم">دليل رفض الطلب والتظلم ←</a></div></div>';
  var wo=document.createElement('section');wo.id='hq-who';wo.className='hq-sec';wo.innerHTML='<div class="in">حقوقي بالشراكة مع أعز للاستشارات، وما يحتاج ترخيص يتولاه محامون مرخّصون متعاونون معنا.<br>سؤال عن دليل قبل الشراء؟<br><a href="https://wa.me/966112479970">اسألنا على واتساب</a></div>';
  var bd=document.createElement('section');bd.id='hq-bd';bd.className='hq-sec';
  bd.innerHTML='<div class="in"><a href="'+BUNDLE+'">'+ic('bd')+'<div class="x"><b>موضوعك فيه أكثر من خطوة؟</b><span>عشرة أدلة مرتبة على خطوات طلب التنفيذ، من رفعه لين التظلم</span></div><i>‹</i></a></div>';
@@ -223,16 +235,23 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 function bundleLine(m){var w=document.createTreeWalker(m,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){if(/حزمة طالب التنفيذ فيها العشرة/.test(n.textContent)){var el=n.parentNode;el.innerHTML='وإذا موضوعك فيه أكثر من خطوة، <a href="'+BUNDLE+'" style="color:#2E7D4F;font-weight:700">الأدلة العشرة كلها بـ 399 ريال ←</a>';break;}}}
 
 var SV={wa:'<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.2-.7-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9 1-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.5c-.1.2-.3.3-.1.6.2.3.7 1.1 1.4 1.8 1 .9 1.8 1.1 2.1 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.4.2.5.3 0 .2 0 .8-.3 1.5z"/>',x:'<path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/>',tg:'<path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.1l-4.7-1.5c-1-.3-1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3z"/>',ln:'<path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a3 3 0 1 1 4.2 4.2l-1.8 1.8-1.4-1.4 1.8-1.8a1 1 0 1 0-1.4-1.4L12 13.4a1 1 0 0 1-1.4 0zm2.8-2.8a1 1 0 0 1 0 1.4l-3.5 3.5a3 3 0 1 1-4.2-4.2l1.8-1.8 1.4 1.4-1.8 1.8a1 1 0 1 0 1.4 1.4l3.5-3.5a1 1 0 0 1 1.4 0z"/>'};
+function verifyX(d,t){var i=d.querySelector('.vf input'),er=d.querySelector('.er'),v=(i.value||'').trim();er.textContent='';
+ var m=v.match(/^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]{1,15})\/status\/(\d{5,25})/);
+ if(!m){er.textContent='الرابط لازم يكون رابط تغريدة من إكس.';return;}
+ var b=d.querySelector('.vf button');b.textContent='لحظة…';var done=false;var cb='hqx'+Math.random().toString(36).slice(2);
+ function fail(msg){if(done)return;done=true;b.textContent='تحقق';er.textContent=msg;}
+ window[cb]=function(r){if(done)return;var h=(r&&r.html||'');if(/ناجز خطوة خطوة|hqoqi|حقوقي|تبليغ تنفيذ/.test(h)){done=true;b.textContent='تم';var c=d.querySelector('.cd');c.querySelector('code').textContent=atob('U0hBUkUyMA==');c.classList.add('on');d.querySelector('.vf').style.display='none';}else fail('لقينا التغريدة، بس ما فيها رابط الدليل أو نصه.');};
+ var sc=document.createElement('script');sc.src='https://publish.twitter.com/oembed?omit_script=1&callback='+cb+'&url='+encodeURIComponent('https://x.com/'+m[1]+'/status/'+m[2]);sc.onerror=function(){fail('ما لقينا التغريدة. تأكد إنها منشورة وإن حسابك عام.');};document.head.appendChild(sc);setTimeout(function(){fail('ما قدرنا نتحقق الحين، جرب بعد شوي.');},9000);}
 function shareBox(m,s,buy){if(m.querySelector('.hq-sh'))return;var lab=[...m.querySelectorAll('span,p,div')].filter(function(e){return !e.children.length&&/مشاركة الخدمة/.test(e.textContent)})[0];var row=lab&&lab.parentElement;
  var t=((m.querySelector('h1')||{}).innerText||document.title).trim();var u=location.origin+location.pathname;
  var line=s.indexOf('المنفذ-ضده')>-1?'دليل للي جاه تبليغ تنفيذ: وش يلزمه في أول أيام، وكيف يفصح بدون ما يضر نفسه.':'يشرح وش تكتب في ناجز خطوة خطوة، بصور من ناجز والمادة اللي يقوم عليها كل طلب.';
  var txt=t+'\n'+line;var e=encodeURIComponent;
  var L=[['wa','واتساب','https://wa.me/?text='+e(txt+'\n'+u)],['x','إكس','https://twitter.com/intent/tweet?text='+e(txt)+'&url='+e(u)],['tg','تيليجرام','https://t.me/share/url?url='+e(u)+'&text='+e(txt)],['ln','نسخ الرابط','']];
- var d=document.createElement('div');d.className='hq-sh';d.innerHTML='<b>تعرف أحد حقه واقف في التنفيذ؟</b><small>أرسل له الدليل، وبعدها يطلع لك كود خصم 20% على الأدلة</small><div class="bt">'+L.map(function(l){return '<a data-k="'+l[0]+'"'+(l[2]?' href="'+l[2]+'" target="_blank" rel="noopener"':' role="button"')+'><svg viewBox="0 0 24 24">'+SV[l[0]]+'</svg>'+l[1]+'</a>'}).join('')+'</div><div class="cd">كودك: <code>SHARE20</code><button type="button">انسخه</button><br>اكتبه في السلة قبل الدفع، ويصلح مرة وحدة.</div>';
- d.addEventListener('click',function(ev){var a=ev.target.closest('a[data-k]');var cb=ev.target.closest('.cd button');
-  if(cb){try{navigator.clipboard.writeText('SHARE20');cb.textContent='انتسخ';}catch(x){}return;}
-  if(!a)return;if(a.dataset.k=='ln'){ev.preventDefault();try{navigator.clipboard.writeText(t+'\n'+u);a.lastChild.textContent='انتسخ';}catch(x){}}
-  setTimeout(function(){d.querySelector('.cd').classList.add('on');},900);});
+ var d=document.createElement('div');d.className='hq-sh';d.innerHTML='<b>تعرف أحد حقه واقف في التنفيذ؟</b><small>أرسل له الدليل. وإذا نشرته في إكس، الصق رابط تغريدتك تحت ويطلع لك كود خصم 20% على الأدلة</small><div class="bt">'+L.map(function(l){return '<a data-k="'+l[0]+'"'+(l[2]?' href="'+l[2]+'" target="_blank" rel="noopener"':' role="button"')+'><svg viewBox="0 0 24 24">'+SV[l[0]]+'</svg>'+l[1]+'</a>'}).join('')+'</div><div class="vf"><input type="url" inputmode="url" placeholder="الصق رابط تغريدتك هنا"><button type="button">تحقق</button></div><div class="er"></div><div class="cd">كودك: <code></code><button type="button" class="cp">انسخه</button><br>اكتبه في السلة قبل الدفع، ويصلح مرة وحدة.</div>';
+ d.addEventListener('click',function(ev){var a=ev.target.closest('a[data-k]');var cp=ev.target.closest('.cp');var vb=ev.target.closest('.vf button');
+  if(cp){try{navigator.clipboard.writeText(atob('U0hBUkUyMA=='));cp.textContent='انتسخ';}catch(x){}return;}
+  if(vb){verifyX(d,t);return;}
+  if(a&&a.dataset.k=='ln'){ev.preventDefault();try{navigator.clipboard.writeText(t+'\n'+u);a.lastChild.textContent='انتسخ';}catch(x){}}});
  if(row){row.style.display='none';row.after(d);}else (buy.closest('form')||buy.parentNode).after(d);}
 function run(){try{hsFix();waFix();drawer();nav();hidePaused();if(/^\/?$/.test(location.pathname))home();product();}catch(e){}}
 setInterval(run,800);document.addEventListener('click',function(){setTimeout(drawer,60);setTimeout(drawer,400);},true);run();
