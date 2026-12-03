@@ -119,7 +119,7 @@ function home(){
  var hs=document.getElementById('hq-hs');
  h.after(pb); pb.after(st); st.after(tp); if(hs){h.after(hs);}
  kids.forEach(function(c){var t=(c.querySelector('h1,h2,h3')||{}).innerText||'';
-  if(/وش وضعك|ابدأ بخطوة صغيرة|^\s*خدمات التنفيذ|الدعاوى والترافع/.test(t)||/section-call-to-action|section-hero/.test(c.className))c.style.display='none';
+  if(/وش وضعك|ابدأ بخطوة صغيرة|^\s*خدمات التنفيذ|الدعاوى والترافع/.test(t)||/section-call-to-action|section-hero|section-benefits/.test(c.className))c.style.display='none';
   if(/تبي تسويها بنفسك/.test(t))c.before(bd);});
  if(!bd.parentNode)tp.after(bd);
  var ft=m.lastElementChild;if(ft)ft.after(wo);else m.appendChild(wo);
@@ -148,11 +148,11 @@ function product(){
  if(GS.indexOf(s)>-1&&buy[0]&&!m.querySelector('.hq-up')){
   var u=document.createElement('div');u.className='hq-up';u.innerHTML='موضوعك يحتاج أكثر من هالخطوة؟ <a href="'+BUNDLE+'">الأدلة العشرة مرتبة على خطوات الطلب ←</a>';(buy[0].closest('form')||buy[0].parentNode).before(u);}
 var dg=GS.indexOf(s)>-1||s.indexOf('حزمة')>-1||s.indexOf('المنفذ-ضده')>-1;
- if(dg&&buy[0]&&!m.querySelector('.hq-as')){var a=document.createElement('div');a.className='hq-as';a.innerHTML='<span>الدفع عن طريق زد</span><span>تحميل مباشر بعد الدفع</span><span>PDF يفتح على الجوال</span><span>كل طلب معه مادته النظامية</span>';(buy[0].closest('form')||buy[0].parentNode).after(a);}
+ if(dg&&buy[0]&&!m.querySelector('.hq-as')){var a=document.createElement('div');a.className='hq-as';a.innerHTML='<span>الدفع عن طريق زد</span><span>PDF يفتح على الجوال</span><span>كل طلب معه مادته النظامية</span>';(buy[0].closest('form')||buy[0].parentNode).after(a);}
  if(s.indexOf('المنفذ-ضده')>-1&&buy[0]&&!m.querySelector('.hq-pv')){var v=document.createElement('div');v.className='hq-pv';v.innerHTML='تقرأه بنفسك وعلى راحتك، وما يحتاج تشرح وضعك لأحد.';(buy[0].closest('form')||buy[0].parentNode).before(v);}
 if(GS.indexOf(s)>-1||s.indexOf('حزمة')>-1||s.indexOf('المنفذ-ضده')>-1){var w=document.createTreeWalker(m,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){if(n.textContent.indexOf('بعد الدفع نتواصل معك على الواتساب ونبدأ')>-1)n.textContent=n.textContent.replace('بعد الدفع نتواصل معك على الواتساب ونبدأ','يوصلك الملف للتحميل مباشرة بعد الدفع');}}
  if(/تتبع-الأموال|الشركات-والشركاء|الإفصاح/.test(s)&&!m.querySelector('.hq-cs')&&buy[0]){
-  var c=document.createElement('div');c.className='hq-cs';c.innerHTML='تبي تعرف إذا عنده سجلات تجارية أو شركات، وكيف تطلع شهادة السجل؟ هذا نشرحه لك في <a href="'+CONSULT+'">استشارة ثلث ساعة</a>: نعطيك الطريقة النظامية اللي نمشي فيها، وجربناها ونفعت.';(buy[0].closest('form')||buy[0].parentNode).after(c);}
+  var c=document.createElement('div');c.className='hq-cs';c.innerHTML='تبي تعرف إذا عنده سجلات تجارية أو شركات، وكيف تطلع شهادة السجل؟ هذا نشرحه لك في <a href="'+CONSULT+'">استشارة ثلث ساعة</a>: نعطيك الطريقة النظامية اللي نمشي فيها، وجربناها ونفعت.';var anc=[...m.querySelectorAll('p,li,div')].filter(function(e){return !e.children.length&&/أي سؤال عن محتوى الدليل/.test(e.textContent)})[0];if(anc)anc.after(c);else (buy[0].closest('form')||buy[0].parentNode).after(c);}
 }
 function drawer(){
  var st=document.querySelector('header')&&document.querySelector('header').closest('.sticky')||document.querySelector('header');
@@ -168,6 +168,17 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
  var d=document.getElementById('mobile-drawer-dialog');try{if(d&&d.hide)d.hide();}catch(x){}var dl=document.getElementById('mobile-drawer');try{if(dl&&dl.open&&dl.close)dl.close();}catch(x){}
  if(/^\/?$/.test(location.pathname)){setTimeout(goPb,250);}else{location.href='/#hq-pb';}},true);
 var _pbTries=0;(function waitPb(){if(location.hash=='#hq-pb'){if(goPb())return;}if(++_pbTries<30&&location.hash=='#hq-pb')setTimeout(waitPb,300);})();
-function run(){try{drawer();nav();hidePaused();if(/^\/?$/.test(location.pathname))home();product();}catch(e){}}
+
+function hsFix(){var hs=document.getElementById('hq-hs');if(!hs)return;
+ var i=hs.querySelector('input');if(i&&i.placeholder.indexOf('ورث')>-1)i.placeholder='مثل: مخبّي أمواله، منع سفر، شيك، رفض الطلب';
+ hs.querySelectorAll('.hq-hs-tags button').forEach(function(b){if(b.textContent=='ورث')b.textContent='مخبّي أمواله';if(b.textContent=='حكم ضدي')b.textContent='انرفض طلبي';});
+ hs.querySelectorAll('.hq-hs-res a').forEach(function(a){if(isPaused(a.getAttribute('href')))a.style.display='none';});}
+function waFix(){var w=document.querySelector('.hq-wa');if(!w)return;var c=document.getElementById('sticky-cta');var b=16;
+ if(c){var r=c.getBoundingClientRect();if(r.height&&r.top<innerHeight&&getComputedStyle(c).visibility!='hidden'&&getComputedStyle(c).display!='none')b=innerHeight-r.top+10;}
+ w.style.setProperty('bottom',b+'px','important');w.style.transition='bottom .2s';}
+document.addEventListener('scroll',waFix,{passive:true});
+document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('#hq-hs'))setTimeout(hsFix,50);},true);
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#hq-hs'))setTimeout(hsFix,80);},true);
+function run(){try{hsFix();waFix();drawer();nav();hidePaused();if(/^\/?$/.test(location.pathname))home();product();}catch(e){}}
 setInterval(run,800);document.addEventListener('click',function(){setTimeout(drawer,60);setTimeout(drawer,400);},true);run();
 })();
