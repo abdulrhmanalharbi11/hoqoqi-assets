@@ -285,7 +285,7 @@ px();setTimeout(px,1500);setTimeout(px,4000);})();
 
 /* ===== v2: home chooser+search (flag ?v2=1) + header search ===== */
 ;(function(){
-var P='/products/',WA='https://wa.me/966112479970?text=',IM='https://raw.githubusercontent.com/abdulrhmanalharbi11/hoqoqi-assets/a14608c/pimg/img';
+var P='/products/',WA='https://wa.me/966112479970?text=',IM='https://cdn.jsdelivr.net/gh/abdulrhmanalharbi11/hoqoqi-assets@THUMB/pth/img';
 var A=[
  ['ما عندي إلا حوالة ومحادثة','نقول لك من وين تبدأ: صلح في تراضي أو دعوى في ناجز','wa','السلام عليكم، لي فلوس عند شخص وما عندي إلا حوالة ومحادثة','سلف قرض دين فلوس حواله محادثه واتساب'],
  ['عندي حكم أو سند لأمر وأبي أرفع تنفيذ','وش تكتب في ناجز عشان ما ينرد طلبك','رفع-طلب-التنفيذ-والتبليغ',49,'01','شيك سند كمبياله حكم عقد ارفع طلب تنفيذ ناجز'],
@@ -311,7 +311,7 @@ function search(q){var qq=N(q).trim();if(qq.length<2)return [];var all=A.concat(
 function render(box,list,q){box.innerHTML='';list.forEach(function(o){box.appendChild(card(o))});if(q&&!list.length)box.appendChild(card(['ما لقينا شي يطابق «'+q+'»','اكتب لنا وضعك في واتساب ونقول لك وش يناسبك','wa','السلام عليكم، أبحث عن: '+q]))}
 function build(){var hero=document.getElementById('hq-hero'),hs=document.getElementById('hq-hs');if(!hero||!hs||document.getElementById('hq-v2'))return;
  document.body.classList.add('hqv2');
- var h1=hero.querySelector('h1');if(h1)h1.textContent='لك فلوس عند أحد؟ أو عليك تنفيذ؟';
+ var h1=hero.querySelector('h1');if(h1){h1.textContent='لك فلوس عند أحد؟ أو عليك تنفيذ؟';(function hide(el){[...el.children].forEach(function(c){if(c.contains(h1)){if(c!==h1)hide(c)}else c.style.display='none'})})(hero);}
  var hh=hs.querySelector('.hq-hs-h');if(hh)hh.textContent='وش وضعك؟';
  var inp=hs.querySelector('input');inp.placeholder='اكتب مشكلتك… مثل: سلّفته وما رجّع';
  var v=document.createElement('div');v.id='hq-v2';
