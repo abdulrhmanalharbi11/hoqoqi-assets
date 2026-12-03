@@ -282,3 +282,41 @@ fx();setTimeout(fx,1500);setTimeout(fx,4000);})();
 function px(){document.querySelectorAll('#hq-st a[href*="/products/"],#hq-pb a[href*="/products/"],#hq-tk a[href*="/products/"],#hq-mx a[href*="/products/"]').forEach(function(a){if(a.dataset.pr)return;var s=decodeURIComponent(a.pathname).split('/products/')[1];var p=PR[s];if(!p)return;a.dataset.pr=1;var b=document.createElement('span');b.className='hq-prc';b.textContent=p+' ريال';var t=[...a.querySelectorAll('*')].reverse().find(function(e){return !e.children.length&&/‹/.test(e.textContent)});(t||a).before?(t?t.before(b):a.appendChild(b)):0;});}
 var st=document.createElement('style');st.textContent='.hq-prc{display:inline-block;background:#F3E7CF;color:#6B4A2E;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px;margin:0 6px;vertical-align:middle}';document.head.appendChild(st);
 px();setTimeout(px,1500);setTimeout(px,4000);})();
+
+/* ===== v2: home chooser (flag ?v2=1) + smarter header search ===== */
+;(function(){
+var P='/products/',WA='https://wa.me/966112479970?text=';
+var A=[
+ ['ما عندي إلا حوالة ومحادثة','نقول لك من وين تبدأ: صلح في تراضي أو دعوى في ناجز','wa','السلام عليكم، لي فلوس عند شخص وما عندي إلا حوالة ومحادثة'],
+ ['عندي حكم أو سند لأمر وأبي أرفع تنفيذ','وش تكتب في ناجز عشان ما ينرد طلبك','رفع-طلب-التنفيذ-والتبليغ',49],
+ ['رفعت تنفيذ والمدين ما سدد','كيف تلزمه يفصح عن أمواله، ووش تسوي بعدها','دليل-الإفصاح-في-التنفيذ',49],
+ ['أحس إنه مخبّي فلوسه','وش يعتبر قرينة، وكيف تطلب تتبع أمواله واستجوابه','تتبع-الأموال-والاستجواب',59],
+ ['انرفض طلبي','كيف تعرف سبب الرفض ووش تقدم بعده','رفض-الطلب-والتظلم',49],
+ ['أبي الطريق كامل من أوله','عشرة أدلة تمشيك من رفع الطلب لين يوصلك حقك','حقك-عند-المدين-حزمة-طالب-التنفيذ',399]];
+var B=[
+ ['جاني تبليغ بطلب تنفيذ','وش يلزمك في أول خمسة أيام، وكيف تحمي نفسك','عليك-طلب-تنفيذ-دليل-المنفذ-ضده',49],
+ ['علي منع سفر أو إيقاف خدمات','نرفع لك الطلب المناسب لرفعه','رفع-منع-السفر-وإيقاف-الخدمات',990],
+ ['ما عندي أسدد وأبي أقفل الطلب','نكتب لك طلب إنهاء التنفيذ وترفعه بنفسك','ما-عندك-شي-إنهاء-طلب-التنفيذ-1',590]];
+function on(){try{if(/[?&]v2=1/.test(location.search))localStorage.hqv2='1';if(/[?&]v2=0/.test(location.search))localStorage.removeItem('hqv2');return localStorage.hqv2==='1'}catch(e){return /v2=1/.test(location.search)}}
+function card(o){var a=document.createElement('a');if(o[2]==='wa'){a.href=WA+encodeURIComponent(o[3]);a.innerHTML='<b>'+o[0]+'</b><span>'+o[1]+'</span><em class="w">واتساب</em>'}else{a.href=P+o[2];a.innerHTML='<b>'+o[0]+'</b><span>'+o[1]+'</span><em>'+o[3]+' ريال</em>'}return a}
+function build(){var hero=document.querySelector('.hq-hero');if(!hero||document.getElementById('hq-v2'))return;
+ document.documentElement.classList.add('hqv2');
+ var h1=hero.querySelector('h1'),h2=hero.querySelector('h2');
+ if(h1)h1.textContent='لك فلوس عند أحد؟ أو عليك تنفيذ؟';if(h2)h2.textContent='اختر وضعك، ونوريك وش تسوي الحين';
+ var s=document.createElement('section');s.id='hq-v2';
+ s.innerHTML='<div class="tg"><button data-t="a" class="on">لي فلوس عند أحد</button><button data-t="b">علي تنفيذ</button></div><div class="ls" data-l="a"></div><div class="ls" data-l="b" hidden></div><a class="nf" href="'+WA+encodeURIComponent('السلام عليكم، وضعي ما لقيته في الموقع:')+'"><b>ما لقيت وضعك؟</b><span>اكتب لنا في واتساب ونقول لك وش يناسبك</span></a><p class="tr">دفع آمن بمدى وفيزا · الملف يوصلك فور الدفع · سؤالك على واتساب بعد الشراء</p><p class="dc">الأدلة توعوية وما تغني عن استشارة محامٍ مرخّص في موضوعك.</p>';
+ A.forEach(function(o){s.querySelector('[data-l=a]').appendChild(card(o))});B.forEach(function(o){s.querySelector('[data-l=b]').appendChild(card(o))});
+ function sel(t){s.querySelectorAll('.tg button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});s.querySelectorAll('.ls').forEach(function(l){l.hidden=l.dataset.l!==t})}
+ s.querySelectorAll('.tg button').forEach(function(b){b.onclick=function(){sel(b.dataset.t)}});
+ var hs=document.getElementById('hq-hs');(hs||hero).after(s);
+ hero.querySelectorAll('a,button').forEach(function(b){var t=(b.innerText||'').trim();if(/لي حق|لي فلوس/.test(t)){b.textContent='لي فلوس عند أحد';b.onclick=function(e){e.preventDefault();sel('a');s.scrollIntoView({behavior:'smooth'})}}if(/علي/.test(t)){b.onclick=function(e){e.preventDefault();sel('b');s.scrollIntoView({behavior:'smooth'})}}});
+}
+var css='#hq-v2{padding:8px 16px 22px;max-width:640px;margin:0 auto}#hq-v2 .tg{display:flex;gap:8px;background:#F2E9DC;border-radius:999px;padding:5px;margin:4px 0 14px}#hq-v2 .tg button{flex:1;border:0;border-radius:999px;padding:12px 8px;font:inherit;font-size:15.5px;font-weight:700;background:transparent;color:#6B4A2E}#hq-v2 .tg button.on{background:#5A3A28;color:#fff}#hq-v2 .ls a{display:block;position:relative;background:#fff;border:1px solid #EADFD0;border-radius:16px;padding:14px 14px 14px 92px;margin:0 0 10px;text-decoration:none;color:#2E1F14;min-height:48px}#hq-v2 .ls a b{display:block;font-size:16px;line-height:1.5}#hq-v2 .ls a span{display:block;font-size:13.5px;color:#7A6252;line-height:1.6;margin-top:2px}#hq-v2 .ls a em{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-style:normal;font-weight:700;font-size:13.5px;background:#5A3A28;color:#fff;border-radius:999px;padding:7px 12px}#hq-v2 .ls a em.w{background:#25D366}#hq-v2 .nf{display:block;background:#EAF6EE;border:1px solid #BFE3CB;border-radius:16px;padding:13px 14px;margin:14px 0 10px;text-decoration:none;color:#1F3B2A}#hq-v2 .nf b{display:block;font-size:15.5px}#hq-v2 .nf span{font-size:13.5px}#hq-v2 .tr{font-size:13px;color:#6B4A2E;text-align:center;margin:12px 0 4px}#hq-v2 .dc{font-size:12.5px;color:#9A8676;text-align:center;margin:0}html.hqv2 #hq-tk,html.hqv2 #hq-pb,html.hqv2 #hq-st,html.hqv2 #hq-mx,html.hqv2 #hq-tip,html.hqv2 #hq-bd,html.hqv2 #hq-nf,html.hqv2 #hq-hs .chips,html.hqv2 .hq-hero p{display:none!important}';
+function hs(){var inp=[...document.querySelectorAll('input')].find(function(i){return i.offsetParent&&!i.closest('#hq-hs')&&/بحث|search/i.test((i.placeholder||'')+(i.getAttribute('aria-label')||'')+(i.type||''))});if(!inp||inp.dataset.hqs)return;inp.dataset.hqs=1;var box=document.createElement('div');box.id='hq-hsr';inp.parentElement.after(box);
+ inp.addEventListener('input',function(){var q=inp.value.trim();if(q.length<2){box.innerHTML='';return}var hsIn=document.querySelector('#hq-hs input');if(location.pathname.replace(/\/$/,'')===''&&hsIn){}var L=A.concat(B),qq=q.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه'),r=L.map(function(o){var t=(o[0]+' '+o[1]).replace(/[أإآ]/g,'ا').replace(/ة/g,'ه'),sc=0;qq.split(/\s+/).forEach(function(w){w=w.replace(/^ال/,'');if(w.length>1&&t.indexOf(w)>-1)sc+=w.length});if(/سلف|قرض|دين|فلوس/.test(qq)&&o===A[0])sc+=3;return [sc,o]}).filter(function(x){return x[0]>0}).sort(function(a,b){return b[0]-a[0]}).slice(0,4);
+  box.innerHTML='';r.forEach(function(x){box.appendChild(card(x[1]))});if(!r.length)box.appendChild(card(['ما لقينا شي يطابق','اكتب لنا وضعك في واتساب','wa','السلام عليكم، أبحث عن: '+q]))});}
+function go(){var st=document.createElement('style');st.textContent=css+'#hq-hsr{padding:6px 0}#hq-hsr a{display:block;position:relative;background:#fff;border:1px solid #EADFD0;border-radius:14px;padding:11px 12px 11px 84px;margin:6px 0;text-decoration:none;color:#2E1F14}#hq-hsr b{display:block;font-size:15px}#hq-hsr span{display:block;font-size:13px;color:#7A6252}#hq-hsr em{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-style:normal;font-weight:700;font-size:13px;background:#5A3A28;color:#fff;border-radius:999px;padding:6px 10px}#hq-hsr em.w{background:#25D366}';document.head.appendChild(st);
+ if(on()&&/^\/?$/.test(location.pathname)){var n=0,t=setInterval(function(){build();if(document.getElementById('hq-v2')||++n>40)clearInterval(t)},150)}
+ document.addEventListener('click',function(){setTimeout(hs,400);setTimeout(hs,1200)},true);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
