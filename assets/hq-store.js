@@ -87,7 +87,7 @@ function home(){
  return true;}
 function nav(){
  document.querySelectorAll('header ul').forEach(function(ul){var sn={};ul.querySelectorAll(':scope > li').forEach(function(li){var t=li.innerText.trim();if(!t)return;if(sn[t])li.style.display='none';sn[t]=1;});});
- var _g=document.querySelectorAll('header [data-hq-blog]');document.querySelectorAll('header a').forEach(function(a){if(a.innerText.trim()=='المدونة'&&a.getAttribute('href')=='/blogs'&&a.closest('ul')&&[...a.closest('ul').querySelectorAll('a')].some(function(x){return x!==a&&x.innerText.trim()=='المدونة'}))(a.closest('li')||a).style.display='none';});
+ document.querySelectorAll('header a[href="/blogs"]').forEach(function(a){a.style.display='none';var box=a.parentElement;if(box)[...box.children].forEach(function(c){if(c.tagName!='A'&&!c.innerText.trim()&&!c.querySelector('img,svg'))c.style.display='none';});});document.querySelectorAll('header a').forEach(function(a){if(a.innerText.trim()=='المدونة'&&a.getAttribute('href')=='/blogs'&&a.closest('ul')&&[...a.closest('ul').querySelectorAll('a')].some(function(x){return x!==a&&x.innerText.trim()=='المدونة'}))(a.closest('li')||a).style.display='none';});
  document.querySelectorAll('header li').forEach(function(li){if(!li.innerText.trim()&&!li.querySelector('img,svg'))li.style.display='none';});
  document.querySelectorAll('main a[href*="categories/1797931"]').forEach(function(a){if(a.innerText.trim()=='تسويها بنفسك')a.innerText='الأدلة';});
  document.querySelectorAll('header a').forEach(function(a){var t=a.innerText.trim();
