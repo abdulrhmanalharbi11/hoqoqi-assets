@@ -86,7 +86,8 @@ function home(){
  var w=document.createTreeWalker(m,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){if(/أتعاب مي/.test(n.textContent))n.textContent='نقول لك وش تقدر تسويه بنفسك، ومتى تحتاج مختص';}
  return true;}
 function nav(){
- var seen={};document.querySelectorAll('header a').forEach(function(a){var t=a.innerText.trim();if(!t||!a.offsetParent)return;var box=a.closest('[role=dialog],aside,nav,div[class*=menu],div[class*=drawer]')||document;var key=t;if(box.__hqs===undefined)box.__hqs={};if(box.__hqs[key]&&/^(المدونة|الصفحة الرئيسية)$/.test(t)){(a.closest('li')||a).style.display='none';}box.__hqs[key]=1;});
+ document.querySelectorAll('header ul').forEach(function(ul){var sn={};ul.querySelectorAll(':scope > li').forEach(function(li){var t=li.innerText.trim();if(!t)return;if(sn[t])li.style.display='none';sn[t]=1;});});
+ var _g=document.querySelectorAll('header [data-hq-blog]');document.querySelectorAll('header a').forEach(function(a){if(a.innerText.trim()=='المدونة'&&a.getAttribute('href')=='/blogs'&&a.closest('ul')&&[...a.closest('ul').querySelectorAll('a')].some(function(x){return x!==a&&x.innerText.trim()=='المدونة'}))(a.closest('li')||a).style.display='none';});
  document.querySelectorAll('header li').forEach(function(li){if(!li.innerText.trim()&&!li.querySelector('img,svg'))li.style.display='none';});
  document.querySelectorAll('main a[href*="categories/1797931"]').forEach(function(a){if(a.innerText.trim()=='تسويها بنفسك')a.innerText='الأدلة';});
  document.querySelectorAll('header a').forEach(function(a){var t=a.innerText.trim();
