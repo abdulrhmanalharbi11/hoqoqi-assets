@@ -38,6 +38,7 @@ function css(){if(document.getElementById('hq-st-css'))return;var l=document.cre
 .hq-cs a{color:#A8742F!important;font-weight:700}
 .hq-off{margin:14px 0;background:#FDF5F2;border:1.5px solid #E9B9AC;border-radius:14px;padding:14px;font-size:15px;line-height:1.8}
 .hq-off a{color:#5A3A28!important;font-weight:700}
+#hq-tip{padding:4px 16px 30px;background:#FBF8F3}#hq-tip .in{max-width:1100px;margin:0 auto;background:#F6EEE3;border-radius:20px;padding:22px}#hq-tip h2{font-weight:800;font-size:22px;color:#5A3A28;margin:0 0 4px}#hq-tip .s{color:#8A6E58;font-size:14px;margin:0 0 14px}#hq-tip ol{margin:0;padding:0 20px 0 0;display:flex;flex-direction:column;gap:10px}#hq-tip li{font-size:15px;line-height:1.9;color:#2E1C11}
 @media(max-width:900px){#hq-pb .g{grid-template-columns:minmax(0,1fr)}}
 `;document.head.appendChild(l);}
 var CARDS=[
@@ -52,18 +53,20 @@ function home(){
  var kids=[...m.children];if(kids.length<5)return false;
  css();
  var h=document.createElement('section');h.id='hq-hero';
- h.innerHTML='<div class="in"><span class="k">أدلة وخدمات التنفيذ في السعودية</span><h1>حقك واقف في التنفيذ؟<br>نوريك وش تكتب في ناجز، ووش تثبت</h1><p>خطوة خطوة، بصور من ناجز وبالمادة اللي يقوم عليها كل طلب. وإذا عليك تنفيذ، نوضح لك وش يلزمك ووش يحميك.</p><div class="b"><a class="p" href="#hq-pb">لي حق عند أحد</a><a class="s" href="'+DEBTOR+'">علي طلب تنفيذ</a></div><div class="t">الملف يوصلك للتحميل أول ما تدفع</div></div>';
+ h.innerHTML='<div class="in"><span class="k">أدلة وخدمات التنفيذ في السعودية</span><h1>حقك واقف في التنفيذ؟<br>نوريك وش تكتب في ناجز، ووش تثبت</h1><p>خطوة خطوة، بصور من ناجز وبالمادة اللي يقوم عليها كل طلب. وإذا عليك تنفيذ، نوضح لك وش يلزمك ووش يحميك.</p><div class="b"><a class="p" href="#hq-pb">لي حق عند أحد</a><a class="s" href="'+DEBTOR+'">علي طلب تنفيذ</a></div><div class="t">مكتوب من واقع طلبات التنفيذ، بلغة واضحة</div></div>';
  var pb=document.createElement('section');pb.id='hq-pb';
  pb.innerHTML='<div class="in"><h2>مشاكل نسمعها كل يوم</h2><p class="s">اختر اللي يشبه وضعك</p><div class="g">'+CARDS.map(function(c){return '<a class="c '+(c[4]||'')+'" href="'+c[2]+'"><b>'+c[0]+'</b><span>'+c[1]+'</span><em>'+c[3]+' ←</em></a>'}).join('')+'</div></div>';
+ var tp=document.createElement('section');tp.id='hq-tip';tp.innerHTML='<div class="in"><h2>ثلاث معلومات تنفعك حتى لو ما اشتريت شي</h2><p class="s">أكثر أخطاء نشوفها في طلبات التنفيذ</p><ol><li>خانة السبب في ناجز قصيرة. اكتب فيها الطلب، والمادة اللي يقوم عليها، والقرينة، في سطرين. والتفاصيل حطها في خطاب ترفقه.</li><li>الطلب العام بدون قرينة غالباً يرجع. كل طلب يحتاج سبب نظامي وإثبات معه.</li><li>إذا صدر قرار تشوفه غلط، مهلة التظلم عشرة أيام عمل من صدوره. لا تنتظر.</li></ol></div>';
  var bd=document.createElement('section');bd.id='hq-bd';
  bd.innerHTML='<div class="in"><a href="'+BUNDLE+'"><div><b>موضوعك فيه أكثر من خطوة؟</b><br><span>عشرة أدلة مرتبة على خطوات طلب التنفيذ، من رفعه لين التظلم</span></div><i>شوف الخطوات</i></a></div>';
  m.insertBefore(h,m.firstChild.nextSibling);
  var hs=document.getElementById('hq-hs');
- h.after(pb); if(hs){h.after(hs);}
+ h.after(pb); pb.after(tp); if(hs){h.after(hs);}
  kids.forEach(function(c){var t=(c.querySelector('h1,h2,h3')||{}).innerText||'';
-  if(/وش وضعك|ابدأ بخطوة صغيرة|^\s*خدمات التنفيذ|الدعاوى والترافع/.test(t))c.style.display='none';
+  if(/وش وضعك|ابدأ بخطوة صغيرة|^\s*خدمات التنفيذ|الدعاوى والترافع/.test(t)||/section-call-to-action/.test(c.className))c.style.display='none';
   if(/تبي تسويها بنفسك/.test(t))c.before(bd);});
- if(!bd.parentNode)pb.after(bd);
+ if(!bd.parentNode)tp.after(bd);
+ var w=document.createTreeWalker(m,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){if(n.textContent.indexOf('أتعاب ميسّرة وواضحة من البداية')>-1)n.textContent='نقول لك وش تقدر تسويه بنفسك، ومتى تحتاج مختص';}
  return true;}
 function nav(){
  document.querySelectorAll('header a').forEach(function(a){var t=a.innerText.trim();
