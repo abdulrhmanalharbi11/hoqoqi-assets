@@ -93,6 +93,12 @@ main .section-benefits svg{width:24px!important;height:24px!important;stroke:#5A
 @media(min-width:900px){.hq-sec h2{font-size:26px!important}#hq-hero p{font-size:17px!important}#hq-pb a.c b{font-size:17px!important}#hq-pb a.c .x span{font-size:14px!important}#hq-tip li{font-size:15.5px!important}}
 @media(max-width:760px){#hq-pb .g{grid-template-columns:minmax(0,1fr)}.product-gallery img{height:auto!important;aspect-ratio:1/1;object-fit:cover!important}nav[aria-label*='breadcrumb'] li:last-child,nav[aria-label*='Breadcrumb'] li:last-child,[class*='breadcrumb'] li:last-child{display:none}}
 
+/* v3: brand heading font (KFGQPC KSA Heading) for h1/h2 only; body stays HQ AN for small-screen legibility */
+#hq-hero h1,.hq-sec h2,main h1{font-family:"HQ KSA H","HQ AN",sans-serif!important;font-weight:400!important;letter-spacing:0!important}
+#hq-hero h1{font-size:clamp(24px,6.6vw,40px)!important;line-height:1.65!important}
+.hq-sec h2{font-size:20px!important;line-height:1.6!important;margin-bottom:8px!important}
+main h1{line-height:1.6!important}
+@media(min-width:900px){.hq-sec h2{font-size:26px!important}}
 /* v2: legibility + tap targets */
 #hq-hero .k{background:#F2E3CC!important;border:0!important;color:#5A3A28!important;font-size:13px!important;padding:5px 14px!important;font-weight:700}
 #hq-hero .t{display:inline-block;background:#F2E9DC;color:#5A3A28!important;font-size:13px!important;padding:5px 12px;border-radius:99px}
