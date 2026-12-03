@@ -89,7 +89,7 @@ function nav(){
  document.querySelectorAll('header ul').forEach(function(ul){var sn={};ul.querySelectorAll(':scope > li').forEach(function(li){var t=li.innerText.trim();if(!t)return;if(sn[t])li.style.display='none';sn[t]=1;});});
  document.querySelectorAll('header a[href="/blogs"]').forEach(function(a){a.style.display='none';var box=a.parentElement;if(box)[...box.children].forEach(function(c){if(c.tagName!='A'&&!c.innerText.trim()&&!c.querySelector('img,svg'))c.style.display='none';});});document.querySelectorAll('header a').forEach(function(a){if(a.innerText.trim()=='المدونة'&&a.getAttribute('href')=='/blogs'&&a.closest('ul')&&[...a.closest('ul').querySelectorAll('a')].some(function(x){return x!==a&&x.innerText.trim()=='المدونة'}))(a.closest('li')||a).style.display='none';});
  document.querySelectorAll('header li').forEach(function(li){if(!li.innerText.trim()&&!li.querySelector('img,svg'))li.style.display='none';});
- document.querySelectorAll('main a[href*="categories/1797931"]').forEach(function(a){if(a.innerText.trim()=='تسويها بنفسك')a.innerText='الأدلة';});
+ var mm=document.querySelector('main');if(mm){var w0=document.createTreeWalker(mm,NodeFilter.SHOW_TEXT),n0;while(n0=w0.nextNode()){if(n0.textContent.trim()=='تسويها بنفسك')n0.textContent='الأدلة';}}
  document.querySelectorAll('header a').forEach(function(a){var t=a.innerText.trim();
   if(a.dataset.hq)return;a.dataset.hq=1;
   if(/^(خدمات التنفيذ|الدعاوى والترافع|استشارة ثلث ساعة|من نحن|جميع التصنيفات)$/.test(t)){(a.closest('li')||a).style.display='none';}
