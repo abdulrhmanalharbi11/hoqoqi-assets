@@ -95,7 +95,7 @@ main .section-benefits svg{width:24px!important;height:24px!important;stroke:#5A
 
 /* v3: brand heading font (KFGQPC KSA Heading) for h1/h2 only; body stays HQ AN for small-screen legibility */
 #hq-hero h1,.hq-sec h2,main h1{font-family:"HQ KSA H","HQ AN",sans-serif!important;font-weight:400!important;letter-spacing:0!important}
-#hq-hero h1{font-size:clamp(26px,7vw,42px)!important;line-height:1.6!important}#hq-hero h1 .l2{display:block;font-size:.74em;color:#7A5238}
+#hq-hero h1{font-size:clamp(26px,7vw,42px)!important;line-height:1.6!important}#hq-hero h1 .l2{display:block;font-size:.74em;color:#7A5238;margin-top:8px;line-height:1.7}
 .hq-sec h2{font-size:20px!important;line-height:1.6!important;margin-bottom:8px!important}
 main h1{line-height:1.6!important}
 @media(min-width:900px){.hq-sec h2{font-size:26px!important}}
