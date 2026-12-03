@@ -164,7 +164,7 @@ function product(){
   var u=document.createElement('div');u.className='hq-up';u.innerHTML='موضوعك يحتاج أكثر من هالخطوة؟ <a href="'+BUNDLE+'">الأدلة العشرة مرتبة على خطوات الطلب ←</a>';(buy[0].closest('form')||buy[0].parentNode).before(u);}
 if(GS.indexOf(s)>-1)bundleLine(m);
  var dg=GS.indexOf(s)>-1||s.indexOf('حزمة')>-1||s.indexOf('المنفذ-ضده')>-1;
- if(dg&&buy[0]&&!m.querySelector('.hq-as')){var a=document.createElement('div');a.className='hq-as';a.innerHTML='<span>دفع آمن عبر زد</span><span>PDF يفتح على الجوال</span><span>كل طلب معه مادته النظامية</span>';(buy[0].closest('form')||buy[0].parentNode).after(a);}
+ if(dg&&buy[0]&&!m.querySelector('.hq-as')){var a=document.createElement('div');a.className='hq-as';a.innerHTML='<span>دفع آمن عبر زد</span><span>PDF يفتح على الجوال</span><span>كل طلب معه مادته النظامية</span>';var sh=[...m.querySelectorAll('span,p,div')].filter(function(e){return !e.children.length&&/مشاركة الخدمة/.test(e.textContent)})[0];if(sh&&sh.parentElement)sh.parentElement.before(a);else (buy[0].closest('form')||buy[0].parentNode).after(a);}
  if(s.indexOf('المنفذ-ضده')>-1&&buy[0]&&!m.querySelector('.hq-pv')){var v=document.createElement('div');v.className='hq-pv';v.innerHTML='تقرأه بنفسك وعلى راحتك، وما يحتاج تشرح وضعك لأحد.';(buy[0].closest('form')||buy[0].parentNode).before(v);}
 if(GS.indexOf(s)>-1||s.indexOf('حزمة')>-1||s.indexOf('المنفذ-ضده')>-1){var w=document.createTreeWalker(m,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){if(n.textContent.indexOf('بعد الدفع نتواصل معك على الواتساب ونبدأ')>-1)n.textContent=n.textContent.replace('بعد الدفع نتواصل معك على الواتساب ونبدأ','يوصلك الملف للتحميل مباشرة بعد الدفع');}}
  if(/تتبع-الأموال|الشركات-والشركاء|الإفصاح/.test(s)&&!m.querySelector('.hq-cs')&&buy[0]){
