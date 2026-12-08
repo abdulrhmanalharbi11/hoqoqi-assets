@@ -381,3 +381,5 @@ function go(){var st=document.createElement('style');st.textContent=css;document
  document.addEventListener('click',function(){setTimeout(hs,400);setTimeout(hs,1200)},true);if(/^\/blogs\//.test(location.pathname)){var bn=0,bt=setInterval(function(){blogCards();if(document.getElementById('hq-bc')||++bn>40)clearInterval(bt)},250)}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
+
+/*hq-checkout-track*/(function(){var seen={},S=[['co_open',/معلومات التواصل/],['co_otp',/رمز التحقق|أدخل الرمز|كود التحقق/],['co_pay',/طريقة الدفع|اختر طريقة الدفع/],['co_applepay',/Apple Pay/]];function ev(n){if(seen[n])return;seen[n]=1;try{window.clarity&&clarity('event',n)}catch(e){}}document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(b&&/اشتري الآن|إتمام الطلب|ادفع|إتمام الشراء/.test(b.textContent))ev('co_buy_click')},true);var mo=new MutationObserver(function(){var t=document.body.innerText;S.forEach(function(x){if(x[1].test(t)&&document.querySelector('[role=dialog],dialog,.modal,[class*=checkout]'))ev(x[0])})});mo.observe(document.body,{childList:true,subtree:true});})();
