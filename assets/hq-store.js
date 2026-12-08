@@ -396,23 +396,4 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 /*hq-checkout-track*/(function(){var seen={},S=[['co_open',/معلومات التواصل/],['co_otp',/رمز التحقق|أدخل الرمز|كود التحقق/],['co_pay',/طريقة الدفع|اختر طريقة الدفع/]];function ev(n){if(seen[n])return;seen[n]=1;try{window.clarity&&clarity('event',n)}catch(e){}}document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(b&&/اشتري الآن|إتمام الطلب|ادفع|إتمام الشراء/.test(b.textContent))ev('co_buy_click')},true);var tq;var mo=new MutationObserver(function(){clearTimeout(tq);tq=setTimeout(chk,600)});function chk(){var t=document.body.innerText;S.forEach(function(x){if(x[1].test(t)&&document.querySelector('[role=dialog],dialog,.modal,[class*=checkout]'))ev(x[0])})}mo.observe(document.body,{childList:true,subtree:true});})();
 
-/*hq-topics: «جاي من مقطع؟» ثابتة حسب الموضوع، ما تحتاج تحديث مع كل مقطع*/(function(){
-var W='https://wa.me/966112479970?text=';
-var T=[
-['labor','فُصلت أو مستحقاتك ناقصة؟','شفت مقطعكم عن الفصل والمستحقات العمالية وأبي أسأل عن وضعي'],
-['contracts','عقود عمل لمنشأتك','شفت مقطعكم عن عقود العمل وأبي عقود لمنشأتي'],
-['notes','كمبيالات أو سندات لأمر','شفت مقطعكم عن الكمبيالات وأبي أوثق سنداتي وأجهز طلب التنفيذ'],
-['estate','ورث أو تركة','شفت مقطعكم عن الورث وأبي أسأل عن وضعي'],
-['lawyer','تحتاج محامي أو محامية؟','شفت مقطعكم وأبي توكيل محامي أو محامية في قضيتي'],
-['settle','صلح مع خصمك','شفت مقطعكم عن الصلح وأبي تساعدوني أرتب صلح'],
-['other','موضوع ثاني؟','شفت مقطعكم وأبي أسأل عن موضوعي']];
-function go(){var v2=document.getElementById('hq-v2');if(!v2||document.getElementById('hq-vids'))return!!v2;
-var q=(location.search.match(/[?&]t=(\w+)/)||[])[1],L=T.slice();var pin=L.filter(function(x){return x[0]===q})[0];if(pin){L.splice(L.indexOf(pin),1);L.unshift(pin)}
-var s=document.createElement('div');s.id='hq-vids';
-s.innerHTML='<style>#hq-vids{margin:10px 14px 4px;direction:rtl}#hq-vids .t{font-size:12.5px;color:#7A5B43;margin:0 2px 6px;font-weight:700}#hq-vids .r{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}#hq-vids .r::-webkit-scrollbar{display:none}#hq-vids a{flex:0 0 auto;display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #EADFD0;border-radius:999px;padding:8px 13px;font-size:13.5px;color:#2E1F14;text-decoration:none;white-space:nowrap}#hq-vids a.p{border-color:#B07A1E;background:#FBF3E4}#hq-vids a i{font-style:normal;font-size:11px;color:#1E8E4E}</style><div class="t">جاي من مقطع وموضوعك مو تنفيذ؟ راسلنا مباشرة</div><div class="r">'+L.map(function(x){return '<a class="'+(x===pin?'p':'')+'" data-v="'+x[0]+'" target="_blank" rel="noopener" href="'+W+encodeURIComponent('السلام عليكم، '+x[2])+'">'+x[1]+' <i>واتساب</i></a>'}).join('')+'</div>';
-v2.insertBefore(s,v2.firstChild);
-s.addEventListener('click',function(e){var a=e.target.closest('a');if(a)try{clarity('set','hq_topic',a.dataset.v);clarity('event','hq_topic_click')}catch(x){}});
-return true}
-if(!/^\/?$/.test(location.pathname))return;
-if(!go()){var mo=new MutationObserver(function(){if(go())mo.disconnect()});mo.observe(document.documentElement,{childList:true,subtree:true});setTimeout(function(){mo.disconnect()},15000)}
-})();
+
