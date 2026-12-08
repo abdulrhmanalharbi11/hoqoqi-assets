@@ -383,3 +383,39 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 
 /*hq-checkout-track*/(function(){var seen={},S=[['co_open',/معلومات التواصل/],['co_otp',/رمز التحقق|أدخل الرمز|كود التحقق/],['co_pay',/طريقة الدفع|اختر طريقة الدفع/]];function ev(n){if(seen[n])return;seen[n]=1;try{window.clarity&&clarity('event',n)}catch(e){}}document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(b&&/اشتري الآن|إتمام الطلب|ادفع|إتمام الشراء/.test(b.textContent))ev('co_buy_click')},true);var tq;var mo=new MutationObserver(function(){clearTimeout(tq);tq=setTimeout(chk,600)});function chk(){var t=document.body.innerText;S.forEach(function(x){if(x[1].test(t)&&document.querySelector('[role=dialog],dialog,.modal,[class*=checkout]'))ev(x[0])})}mo.observe(document.body,{childList:true,subtree:true});})();
+
+/*hq-vids: «جاي من مقطع؟» — يُحدَّث من knowledge/hoqoqi-content-to-store-plan.md*/(function(){
+var W='https://wa.me/966112479970?text=',P='/products/';
+var V=[
+['1203','2026-12-03T20:00','سلّفت أحد وما رجّع؟',P+'حقك-عند-المدين-حزمة-طالب-التنفيذ'],
+['1204a','2026-12-04T20:00','رسايل الواتساب تثبت حقك؟',P+'حقك-عند-المدين-حزمة-طالب-التنفيذ'],
+['1204b','2026-12-04T21:00','نقل أملاكه قبل التنفيذ؟',P+'إبطال-تصرفات-المدين'],
+['1205','2026-12-05T20:00','المدين مخبّي أمواله؟',P+'تتبع-الأموال-والاستجواب'],
+['1206a','2026-12-06T20:00','تبي تبيع عقارك بنفسك بدل المزاد؟',P+'عليك-طلب-تنفيذ-دليل-المنفذ-ضده'],
+['1206b','2026-12-06T21:00','تبي تتصالح مع خصمك؟','wa:شفت مقطع الصلح وأبي تساعدوني أرتب صلح'],
+['1207','2026-12-07T20:00','دينك ممكن يصير قضية جنائية؟',P+'حقك-عند-المدين-حزمة-طالب-التنفيذ'],
+['1208a','2026-12-08T18:00','وصلك إنذار غياب أو فصل؟','wa:شفت مقطع الغياب والفصل وأبي أسأل عن وضعي'],
+['1208b','2026-12-08T21:30','عليك تنفيذ وعندك أصول؟',P+'عليك-طلب-تنفيذ-دليل-المنفذ-ضده'],
+['1209','2026-12-09T21:30','توظّف فريق؟ عقد عمل محكم','wa:شفت مقطع فترة التجربة وأبي عقد عمل لمنشأتي'],
+['1210','2026-12-10T21:30','ثروتك بعد عمر طويل؟','wa:شفت مقطع الورث وأبي أرتب انتقال أملاكي'],
+['1211','2026-12-11T21:00','عندك فريق؟ عقود تحفظ منشأتك','wa:شفت مقطع استقالة الموظف وأبي عقود عمل لمنشأتي'],
+['1212','2026-12-12T22:30','تحتاج محامي أو محامية؟','wa:شفت مقطع الخلع وأبي توكيل محامي أو محامية'],
+['1213','2026-12-13T21:30','عندك كمبيالات أو سندات لأمر؟','wa:شفت مقطع الكمبيالات وأبي أوثق سنداتي وأجهز طلب التنفيذ'],
+['1214','2026-12-14T21:30','فُصلت بلا سبب مشروع؟','wa:شفت مقطع الفصل بلا سبب وأبي أعرف تعويضي'],
+['1216','2026-12-16T22:00','مكافأتك ناقصة؟','wa:شفت مقطع المكافأة وأبي أتأكد من حساب مكافأتي']];
+function u(x){return x[3].indexOf('wa:')===0?W+encodeURIComponent('السلام عليكم، '+x[3].slice(3)):x[3]}
+function go(){var v2=document.getElementById('hq-v2');if(!v2||document.getElementById('hq-vids'))return!!v2;
+var now=Date.now(),q=(location.search.match(/[?&]v=([\w]+)/)||[])[1];
+var L=V.filter(function(x){return new Date(x[1]+'+03:00').getTime()<=now}).reverse();
+var pin=q&&V.filter(function(x){return x[0]===q})[0];if(pin){L=L.filter(function(x){return x!==pin});L.unshift(pin)}
+L=L.slice(0,3);if(!L.length)return true;
+var s=document.createElement('div');s.id='hq-vids';
+s.innerHTML='<style>#hq-vids{margin:10px 14px 4px;direction:rtl}#hq-vids .t{font-size:12.5px;color:#7A5B43;margin:0 2px 6px;font-weight:700}#hq-vids .r{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}#hq-vids .r::-webkit-scrollbar{display:none}#hq-vids a{flex:0 0 auto;max-width:78%;display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #EADFD0;border-radius:999px;padding:8px 13px;font-size:13.5px;color:#2E1F14;text-decoration:none;white-space:nowrap}#hq-vids a.p{border-color:#B07A1E;background:#FBF3E4}#hq-vids a i{font-style:normal;font-size:11px;color:#1E8E4E}</style><div class="t">جاي من مقطع؟ اضغط على سؤاله</div><div class="r">'+L.map(function(x){var wa=x[3].indexOf('wa:')===0;return '<a class="'+(x===pin?'p':'')+'" data-v="'+x[0]+'" href="'+u(x)+'"'+(wa?' target="_blank" rel="noopener"':'')+'>'+x[2]+(wa?' <i>واتساب</i>':'')+'</a>'}).join('')+'</div>';
+v2.insertBefore(s,v2.firstChild);
+s.addEventListener('click',function(e){var a=e.target.closest('a');if(a)try{clarity('set','hq_vid',a.dataset.v);clarity('event','hq_vid_click')}catch(x){}});
+if(pin&&pin[3].indexOf('wa:')!==0&&/[?&]go=1/.test(location.search))location.href=u(pin);
+return true}
+if(!/^\/?$/.test(location.pathname))return;
+if(!go()){var mo=new MutationObserver(function(){if(go())mo.disconnect()});mo.observe(document.documentElement,{childList:true,subtree:true});setTimeout(function(){mo.disconnect()},15000)}
+try{var q=(location.search.match(/[?&]v=([\w]+)/)||[])[1];if(q)clarity('set','hq_src','v'+q)}catch(e){}
+})();
