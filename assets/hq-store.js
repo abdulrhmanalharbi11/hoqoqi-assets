@@ -377,7 +377,7 @@ function build(){var hero=document.getElementById('hq-hero'),hs=document.getElem
  var v=document.createElement('div');v.id='hq-v2';
  v.innerHTML='<div class="tg"><button data-t="a" class="on">لي فلوس عند أحد</button><button data-t="b">علي تنفيذ</button><button data-t="d">موضوع ثاني</button></div><div class="ls"></div><div class="nfw"></div><p class="tr">دفع آمن بمدى وفيزا · الملف يوصلك فور الدفع · سؤالك على واتساب بعد الشراء</p><p class="dc">الأدلة توعوية وما تغني عن استشارة محامٍ مرخّص في موضوعك.</p>';
  inp.closest('.hq-bl-s').after(v);var nfc=card(['ما لقيت وضعك؟','اكتب لنا وضعك في واتساب، ونقول لك وش يناسبك','wa','السلام عليكم، وضعي ما لقيته في الموقع:']);nfc.classList.add('nf2');v.querySelector('.nfw').appendChild(nfc);var ls=v.querySelector('.ls'),tg=v.querySelector('.tg'),cur='a';
- function sel(t){cur=t;tg.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});if(t==='d'){topicBox(ls);return}render(ls,t==='a'?A:B)}
+ function sel(t){cur=t;tg.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});var nw=v.querySelector('.nfw');if(nw)nw.style.display=t==='d'?'none':'';if(t==='d'){topicBox(ls);return}render(ls,t==='a'?A:B)}
  tg.querySelectorAll('button').forEach(function(b){b.onclick=function(){inp.value='';tg.hidden=false;sel(b.dataset.t)}});sel('a');
  var stop=function(e){e.stopImmediatePropagation()};
  inp.addEventListener('input',function(e){e.stopImmediatePropagation();var q=inp.value.trim();if(q.length<2){tg.hidden=false;sel(cur);return}tg.hidden=true;render(ls,search(q),q)},true);
