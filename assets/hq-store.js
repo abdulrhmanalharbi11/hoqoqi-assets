@@ -332,8 +332,13 @@ a7:['ابي احد يتابع التنفيذ عني','ابي محامي يحصل
 c7:['عندي جلسه','خصمي قدم مذكره','ابي مذكره رد','ابي احد يكتب مذكره','عندي قضيه في المحكمه','جلستي قريبه'],
 c6:['مبلغ كبير ابي اسلفه','ابي اضمن مبلغ كبير','رهن عقار لضمان دين','ابي احد يرتب لي الرهن','توثيق قرض كبير','شريك ابي اضمن حقي','مقاول بياخذ دفعه مقدمه','ابي ضمان على المقاول'],
 c4:['انحجزت سيارته','عقار محجوز','بيع المزاد','مزاد التنفيذ','بيع العقار المحجوز','بيع السياره المحجوزه','ارضه محجوزه'],
-d0:['ورث','تركه','ميراث','قسمه التركه','الورثه مختلفين','ورث معطل','واحد من الورثه رافض','ابي نصيبي من الورث','حصر ورثه','بيت الورث'],
-d1:['قضيه في المحكمه','عندي جلسه','ابي محامي','صحيفه دعوى','مذكره','حكم ضدي ابي اعترض','استئناف','دعوى عماليه','كفيل','قضيه عمل','دعوى تجاريه','ابي استشاره']
+d0:['فصلوني','انفصلت','فصل تعسفي','انهاء عقد','مكافاه نهايه الخدمه','مكافاتي ناقصه','مستحقاتي','راتبي متاخر','انذار غياب','استقلت','قضيه عماليه','دعوى عماليه','حقوقي عند الشركه','الكفيل ما عطاني حقي'],
+d1:['عقد عمل','عقود موظفين','ابي عقد لموظف','فتره التجربه','صاحب منشاه','لائحه تنظيم العمل','موظفي بيستقيل'],
+d2:['كمبياله','كمبيالات','سند لامر','سندات ورقيه','نافذ','توثيق سند','ابي اوثق سند'],
+d3:['ورث','تركه','ميراث','قسمه التركه','الورثه مختلفين','ورث معطل','واحد من الورثه رافض','ابي نصيبي من الورث','حصر ورثه','بيت الورث','وصيه','ارتب املاكي'],
+d4:['ابي محامي','محاميه','توكيل محامي','خلع','طلاق','حضانه','نفقه','زياره العيال','قضيه اسريه'],
+d5:['صلح','ابي اتصالح','تسويه وديه','اتفاق مع خصمي'],
+d6:['قضيه في المحكمه','عندي جلسه','صحيفه دعوى','مذكره','حكم ضدي ابي اعترض','استئناف','دعوى تجاريه','ابي استشاره']
 };
 function hqN2(s){return (s||'').replace(/[ً-ْـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ـ/g,'').replace(/[^ء-ي0-9 ]/g,' ').replace(/(.)\1{2,}/g,'$1').replace(/\s+/g,' ').trim()}
 var HQSTOP={'و':1,'في':1,'من':1,'على':1,'علي':0,'عن':1,'الى':1,'ال':1,'او':1,'ثم':1,'انا':1,'هو':1,'هي':1,'ابي':1,'ابغى':1,'ابغي':1,'وش':1,'كيف':1,'ليش':1,'هل':1,'يا':1,'لو':1,'اذا':1,'مع':1,'بس':1,'اللي':1,'الي':1,'هذا':1,'ذا':1,'عشان':1,'لان':1,'قد':1,'كل':1};
@@ -342,7 +347,14 @@ function hqFeat(s){var t=hqN2(s),f={};t.split(' ').forEach(function(w){if(!w||HQ
 var HQIDX=null;
 function hqBuild(bank){var docs=[],df={};Object.keys(bank).forEach(function(id){bank[id].forEach(function(p){var f=hqFeat(p);docs.push([id,f]);for(var k in f)df[k]=(df[k]||0)+1})});var N=docs.length,idf={};for(var k in df)idf[k]=Math.log(1+N/df[k]);docs=docs.map(function(d){var v={},n=0;for(var k in d[1]){v[k]=d[1][k]*idf[k];n+=v[k]*v[k]}return [d[0],v,Math.sqrt(n)||1]});return {docs:docs,idf:idf}}
 function hqSem(q,bank){if(!HQIDX)HQIDX=hqBuild(bank);var f=hqFeat(q),v={},n=0;for(var k in f){var w=f[k]*(HQIDX.idf[k]||0);if(w){v[k]=w;n+=w*w}}n=Math.sqrt(n);if(!n)return [];var best={};HQIDX.docs.forEach(function(d){var s=0;for(var k in v)if(d[1][k])s+=v[k]*d[1][k];s=s/(n*d[2]);if(!best[d[0]]||s>best[d[0]])best[d[0]]=s});return Object.keys(best).map(function(id){return [id,best[id]]}).sort(function(a,b){return b[1]-a[1]})}
-var D=[['ورث معطل؟','نقول لك وش يمشّي قسمة التركة','wa','السلام عليكم، عندي ورث معطل وأبي أعرف وش أسوي'],['عندك قضية أو جلسة؟','خدمات الدعاوى تتاح قريباً، وراسلنا الحين ونوجهك','wa','السلام عليكم، عندي قضية في المحكمة:']];
+var D=[
+['فُصلت أو مستحقاتك ناقصة؟','نراجع موقفك ونحسب مستحقاتك، باستشارات عمالية مرخّصة','wa','السلام عليكم، عندي موضوع عمالي.\nوش صار: \nتاريخ انتهاء العلاقة: \nوقّعت مخالصة؟ ','فصل فصلوني مفصول انهاء عقد استقاله مكافاه نهايه خدمه مستحقات راتب متاخر انذار غياب تعويض عمالي عمل كفيل منشاه'],
+['صاحب منشأة وتبي عقود عمل؟','نصيغ عقود العمل لفريقك ونراجعها قبل التوقيع','wa','السلام عليكم، عندي منشأة وأبي عقود عمل.\nعدد الموظفين تقريباً: \nنشاط المنشأة: ','عقد عمل عقود موظفين منشاه شركه توظيف فتره تجربه لائحه'],
+['عندك كمبيالات أو سندات لأمر؟','نوثّقها ونجهّز طلب التنفيذ قبل تفوت المهلة','wa','السلام عليكم، عندي سندات لأمر أو كمبيالات.\nعددها ومبلغها تقريباً: \nورقية أو في نافذ؟ ','كمبياله كمبيالات سند لامر سندات ورقيه نافذ توثيق مهله'],
+['ورث معطل أو تبي ترتّب أملاكك؟','نرتّب قسمة التركة، أو انتقال أملاكك قبل لا تصير قضية','wa','السلام عليكم، موضوعي ورث.\nوش الوضع باختصار: \nعدد الورثة تقريباً: ','ورث ورثه تركه قسمه وصيه ابوي امي اخواني عقار ورث معطل'],
+['تحتاج محامي أو محامية؟','نوكّل لك الأنسب لقضيتك، ومنها القضايا الأسرية','wa','السلام عليكم، أبي توكيل محامي أو محامية.\nنوع القضية: \nفيه جلسة قريبة؟ ','محامي محاميه توكيل خلع طلاق حضانه نفقه زيارة قضيه اسريه ترافع'],
+['تبي تتصالح مع خصمك؟','نرتّب لك طريق الصلح ونكتب اتفاقه','wa','السلام عليكم، أبي أرتب صلح.\nبيني وبين: \nموضوع الخلاف: ','صلح تصالح تسويه اتفاق ودي خلاف'],
+['عندك قضية أو جلسة؟','راسلنا بموعد الجلسة ونوجهك','wa','السلام عليكم، عندي قضية في المحكمة.\nنوعها: \nموعد الجلسة: ','قضيه جلسه محكمه دعوى مذكره حكم اعتراض استئناف']];
 function pick(id){var m={a:A,b:B,c:C,d:D}[id[0]];return m&&m[+id.slice(1)]}
 var hqLT;function hqLog(q,n){clearTimeout(hqLT);hqLT=setTimeout(function(){try{if(window.clarity){clarity('set','hq_q',q.slice(0,60));clarity('event',n?'hq_search':'hq_search_nohit')}}catch(e){}},1500)}
 document.addEventListener('click',function(e){try{var a=e.target.closest&&e.target.closest('a[href*="/products/"],[data-tab],button');if(a&&window.clarity){var k=a.href?decodeURIComponent(a.pathname.split('/')[2]||''):(a.textContent||'').trim();clarity('set','hq_click',k.slice(0,60));clarity('event','hq_click')}}catch(x){}},true);
@@ -355,9 +367,9 @@ function build(){var hero=document.getElementById('hq-hero'),hs=document.getElem
  var hh=hs.querySelector('.hq-hs-h');if(hh)hh.textContent='وش وضعك؟';
  var inp=hs.querySelector('input');var PH=['جاني تبليغ بتنفيذ','رفعت تنفيذ وما سدد','ما فيه حبس، كيف آخذ فلوسي؟','مخبّي فلوسه باسم غيره','علي منع سفر'],pi=0;inp.placeholder=PH[0];setInterval(function(){if(document.activeElement!==inp&&!inp.value){pi=(pi+1)%PH.length;inp.placeholder=PH[pi]}},2600);
  var v=document.createElement('div');v.id='hq-v2';
- v.innerHTML='<div class="tg"><button data-t="a" class="on">لي فلوس عند أحد</button><button data-t="b">علي تنفيذ</button></div><div class="ls"></div><div class="nfw"></div><p class="tr">دفع آمن بمدى وفيزا · الملف يوصلك فور الدفع · سؤالك على واتساب بعد الشراء</p><p class="dc">الأدلة توعوية وما تغني عن استشارة محامٍ مرخّص في موضوعك.</p>';
+ v.innerHTML='<div class="tg"><button data-t="a" class="on">لي فلوس عند أحد</button><button data-t="b">علي تنفيذ</button><button data-t="d">موضوع ثاني</button></div><div class="ls"></div><div class="nfw"></div><p class="tr">دفع آمن بمدى وفيزا · الملف يوصلك فور الدفع · سؤالك على واتساب بعد الشراء</p><p class="dc">الأدلة توعوية وما تغني عن استشارة محامٍ مرخّص في موضوعك.</p>';
  inp.closest('.hq-bl-s').after(v);var nfc=card(['ما لقيت وضعك؟','اكتب لنا وضعك في واتساب، ونقول لك وش يناسبك','wa','السلام عليكم، وضعي ما لقيته في الموقع:']);nfc.classList.add('nf2');v.querySelector('.nfw').appendChild(nfc);var ls=v.querySelector('.ls'),tg=v.querySelector('.tg'),cur='a';
- function sel(t){cur=t;tg.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});render(ls,t==='a'?A:B)}
+ function sel(t){cur=t;tg.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});render(ls,t==='a'?A:t==='d'?D:B)}
  tg.querySelectorAll('button').forEach(function(b){b.onclick=function(){inp.value='';tg.hidden=false;sel(b.dataset.t)}});sel('a');
  var stop=function(e){e.stopImmediatePropagation()};
  inp.addEventListener('input',function(e){e.stopImmediatePropagation();var q=inp.value.trim();if(q.length<2){tg.hidden=false;sel(cur);return}tg.hidden=true;render(ls,search(q),q)},true);
